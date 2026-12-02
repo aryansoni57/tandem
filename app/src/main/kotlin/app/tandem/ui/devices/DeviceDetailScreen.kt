@@ -39,6 +39,7 @@ fun DeviceDetailScreen(
     onRingLaptop: () -> Unit,
     onUnpair: () -> Unit,
     onBack: () -> Unit,
+    extra: @Composable () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -69,6 +70,8 @@ fun DeviceDetailScreen(
             }
             Button(onClick = onRingLaptop, enabled = device.reachable) { Text("Ring laptop") }
             message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+
+            extra()
 
             Spacer(Modifier.height(16.dp))
             OutlinedButton(onClick = onUnpair) {

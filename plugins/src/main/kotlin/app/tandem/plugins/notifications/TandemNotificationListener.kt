@@ -18,6 +18,8 @@ class TandemNotificationListener : NotificationListenerService() {
 
     @Inject lateinit var source: AndroidNotificationSource
 
+    @Inject lateinit var otp: app.tandem.plugins.otp.OtpRelay
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onListenerConnected() {
@@ -29,7 +31,13 @@ class TandemNotificationListener : NotificationListenerService() {
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
-        scope.launch { bridge.onPosted(source.snapshot(sbn)) }
+        scope.launch {
+            val snapshot = source.snapshot(sbn)
+            if (!snapshot.ongoing && !snapshot.groupSummary) {
+                runCatching { otp.onNotification(snapshot.packageName, snapshot.title, snapshot.text) }
+            }
+            bridge.onPosted(snapshot)
+        }
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {

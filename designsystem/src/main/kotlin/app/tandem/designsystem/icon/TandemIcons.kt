@@ -104,6 +104,7 @@ object TandemIcons {
             "ScreenshotMonitor",
             stroke = listOf("M3 4h18v12H3z", "M8 20h8", "M6 8V6h2", "M16 6h2v2", "M18 13v2h-2", "M8 15H6v-2"),
         )
+    val Apps = glyph("Apps", stroke = listOf("M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"))
     val Slideshow = glyph("Slideshow", stroke = listOf("M3 4h18v12H3z", "M8 20h8", "M12 16v4", "M10 8.5v5l4.5-2.5z"))
     val AdsClick =
         glyph("AdsClick", stroke = listOf(circle(12f, 12f, 6f), "M12 2v4", "M12 18v4", "M2 12h4", "M18 12h4"))

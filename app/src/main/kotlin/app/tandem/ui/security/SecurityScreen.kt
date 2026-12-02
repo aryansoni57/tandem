@@ -44,12 +44,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.tandem.R
-import app.tandem.designsystem.component.accessibleName
 import app.tandem.designsystem.component.FingerprintText
 import app.tandem.designsystem.component.LeadingTile
 import app.tandem.designsystem.component.SectionHeader
 import app.tandem.designsystem.component.TandemListRow
 import app.tandem.designsystem.component.TandemTag
+import app.tandem.designsystem.component.accessibleName
 import app.tandem.designsystem.icon.TandemIcons
 import app.tandem.sample.SampleData
 import app.tandem.state.ConnectionRoute
@@ -58,6 +58,8 @@ import app.tandem.state.ConnectionRoute
 @Composable
 fun SecurityEntry(
     onBack: () -> Unit,
+    onActivity: () -> Unit = {},
+    onRules: () -> Unit = {},
     viewModel: SecurityViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -67,6 +69,9 @@ fun SecurityEntry(
         onSelectRoute = viewModel::selectRoute,
         onLinksFromBrowser = viewModel::setLinksFromBrowser,
         onBrowserMedia = viewModel::setBrowserMedia,
+        onActivity = onActivity,
+        onRules = onRules,
+        extra = { RemoteReachCard() },
     )
 }
 
@@ -78,6 +83,9 @@ fun SecurityScreen(
     onSelectRoute: (String) -> Unit,
     onLinksFromBrowser: (Boolean) -> Unit,
     onBrowserMedia: (Boolean) -> Unit,
+    onActivity: (() -> Unit)? = null,
+    onRules: (() -> Unit)? = null,
+    extra: @Composable () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
@@ -112,8 +120,29 @@ fun SecurityScreen(
                 )
             }
 
+            extra()
+
             SectionHeader(stringResource(R.string.security_encryption_header))
             EncryptionCard(state = state, modifier = Modifier.padding(horizontal = 16.dp))
+
+            if (onRules != null) {
+                SectionHeader(stringResource(R.string.rules_header))
+                TandemListRow(
+                    headline = stringResource(R.string.rules_title),
+                    supporting = stringResource(R.string.rules_row_body),
+                    leading = { LeadingTile(icon = TandemIcons.Tune, contentDescription = null) },
+                    onClick = onRules,
+                )
+            }
+            if (onActivity != null) {
+                SectionHeader(stringResource(R.string.activity_header))
+                TandemListRow(
+                    headline = stringResource(R.string.activity_title),
+                    supporting = stringResource(R.string.activity_row_body),
+                    leading = { LeadingTile(icon = TandemIcons.Sync, contentDescription = null) },
+                    onClick = onActivity,
+                )
+            }
 
             SectionHeader(stringResource(R.string.security_extension_header))
             TandemListRow(

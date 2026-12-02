@@ -134,7 +134,6 @@ interface SyncSettingsSource {
     fun setCallAlerts(enabled: Boolean)
 
     fun setPauseMediaOnCall(enabled: Boolean)
-
 }
 
 data class NowPlaying(
@@ -167,6 +166,18 @@ data class RunCommand(
     val command: String,
     val icon: CommandIcon,
     val destructive: Boolean,
+)
+
+/** Output of one command run on the laptop. [commandId] is null when the run could not be matched to a request. */
+data class CommandResult(
+    val runId: Long,
+    val commandId: String?,
+    val stdout: String,
+    val stderr: String,
+    val finished: Boolean,
+    val success: Boolean?,
+    val exitCode: Int?,
+    val truncated: Boolean,
 )
 
 enum class CommandIcon { Lock, Sleep, Backup, Screenshot, Power, Generic }
@@ -210,6 +221,12 @@ interface RemoteSource {
 
     /** True when the laptop lets the phone open its "add command" dialog. */
     val canAddCommands: StateFlow<Boolean>
+
+    /** Output of recent runs, newest first. Empty when the laptop sends no output. */
+    val commandResults: StateFlow<List<CommandResult>> get() = NO_RESULTS
+
+    /** Ids of commands pinned as status cards. */
+    val pinnedCommands: StateFlow<Set<String>> get() = NO_PINS
     val deck: StateFlow<SlideDeck>
 
     fun togglePlayPause()
@@ -224,6 +241,12 @@ interface RemoteSource {
     fun setVolume(percent: Int)
 
     fun runCommand(id: String)
+
+    /** Pins or unpins a command. A pinned command runs each time the commands screen opens. */
+    fun setCommandPinned(
+        id: String,
+        pinned: Boolean,
+    ) = Unit
 
     /** Asks the laptop for its command list again. */
     fun refreshCommands()
@@ -294,3 +317,6 @@ interface ConnectionSource {
 
     fun setBrowserMedia(enabled: Boolean)
 }
+
+private val NO_RESULTS: StateFlow<List<CommandResult>> = kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+private val NO_PINS: StateFlow<Set<String>> = kotlinx.coroutines.flow.MutableStateFlow(emptySet())

@@ -35,6 +35,14 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                             "proguard-rules.pro",
                         )
                     }
+                    // Release code, signed with the debug key, so it installs over a debug build and keeps its data.
+                    // Use it to judge speed: a debuggable build runs Compose several times slower.
+                    create("benchmark") {
+                        initWith(getByName("release"))
+                        signingConfig = signingConfigs.getByName("debug")
+                        isDebuggable = false
+                        matchingFallbacks += listOf("release")
+                    }
                 }
             }
         }

@@ -38,5 +38,6 @@ fun DeviceDetailEntry(
         onRingLaptop = { viewModel.ringLaptop(device.deviceId) },
         onUnpair = { viewModel.unpair(device.deviceId) },
         onBack = onBack,
+        extra = { app.tandem.ui.pairing.GuestDeviceCard(device) },
     )
 }

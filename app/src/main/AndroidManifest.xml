@@ -27,6 +27,17 @@
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Dictation: speak on the phone, type on the laptop. Asked for when the microphone button is first used. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Auto-send pictures: reading new pictures from the media store. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- Rules that use a Wi-Fi name: Android only shows the network name to apps that may see the location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Android 17+ gates UDP broadcast on this permission. Requested at runtime on those versions. -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
@@ -34,6 +45,12 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
         android:name=".TandemApp"
@@ -138,6 +155,18 @@
         </receiver>
 
         <receiver
+            android:name=".autosend.AutoSendReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="app.tandem.plugins.automation.TimeTriggerReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="app.tandem.plugins.otp.OtpUndoReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name="app.tandem.plugins.findmyphone.StopRingReceiver"
             android:exported="false" />
 
@@ -175,6 +204,70 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <service
+            android:name=".deck.DeckTile1"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_deck"
+            android:label="@string/deck_tile_label_n1"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".deck.DeckTile2"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_deck"
+            android:label="@string/deck_tile_label_n2"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".deck.DeckTile3"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_deck"
+            android:label="@string/deck_tile_label_n3"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".deck.QuickActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@style/Theme.Tandem.Transparent" />
+
+        <receiver
+            android:name=".widget.DeckWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_deck_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/deck_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.LaptopStatusWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_status_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/laptop_status_widget_info" />
+        </receiver>
     </application>
 
 </manifest>

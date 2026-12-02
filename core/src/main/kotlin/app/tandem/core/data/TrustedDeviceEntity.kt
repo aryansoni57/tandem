@@ -16,6 +16,10 @@ data class TrustedDeviceEntity(
     val pairedAt: Long,
     val lastSeen: Long,
     val lastAddress: String?,
+    /** When the pairing ends on its own, in epoch millis. Null for a normal pairing. */
+    val expiresAt: Long? = null,
+    /** Plugin ids this device may use, comma separated. Null means all of them. */
+    val allowedPlugins: String? = null,
 ) {
     override fun equals(other: Any?): Boolean =
         other is TrustedDeviceEntity &&

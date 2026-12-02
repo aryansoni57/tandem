@@ -30,6 +30,7 @@ fun PairingSheet(
     onReject: () -> Unit,
     onUnpair: () -> Unit,
     onDismiss: () -> Unit,
+    extra: @Composable () -> Unit = {},
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
@@ -68,6 +69,9 @@ fun PairingSheet(
             device.tlsVersion?.let {
                 Text("Connection: $it", style = MaterialTheme.typography.bodySmall)
             }
+
+            // Guest terms apply to a pairing that has not finished yet.
+            if (!device.paired) extra()
 
             Spacer(Modifier.height(16.dp))
             Row(

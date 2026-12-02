@@ -8,10 +8,14 @@ import app.tandem.core.data.TrustedDeviceEntity
 import app.tandem.core.identity.CertificateFactory
 import app.tandem.core.identity.IdentityLoader
 import app.tandem.core.identity.LocalIdentity
+import app.tandem.core.plugin.ActivityRecorder
 import app.tandem.core.plugin.LoadedPlugins
 import app.tandem.core.plugin.PluginContext
 import app.tandem.core.plugin.PluginHost
 import app.tandem.core.plugin.PluginRegistry
+import app.tandem.core.plugin.SendPolicies
+import app.tandem.core.trust.GuestAccess
+import app.tandem.core.trust.GuestTerms
 import app.tandem.core.trust.PinnedTrustManager
 import app.tandem.core.trust.TrustStore
 import app.tandem.protocol.Capabilities
@@ -89,6 +93,8 @@ class DeviceManager
         private val pinnedTrust: PinnedTrustManager,
         private val plugins: PluginRegistry,
         private val pluginHost: PluginHost,
+        private val sendPolicy: SendPolicies,
+        private val activity: ActivityRecorder,
     ) : PeerSender {
         private val errorHandler =
             CoroutineExceptionHandler { _, error ->
@@ -99,6 +105,9 @@ class DeviceManager
         private val started = AtomicBoolean(false)
         private val devices = ConcurrentHashMap<String, Device>()
         private val jobs = mutableListOf<Job>()
+
+        // Terms chosen before a pairing finishes. They are applied when the pairing completes.
+        private val pendingTerms = ConcurrentHashMap<String, GuestTerms>()
 
         private val states = MutableStateFlow<Map<String, DeviceState>>(emptyMap())
 
@@ -133,12 +142,19 @@ class DeviceManager
 
         @Volatile private var customAddresses: Set<InetAddress> = emptySet()
 
+        // The two parts of [customAddresses]: what the user typed, and what remote reach learned.
+        @Volatile private var typedAddresses: Set<InetAddress> = emptySet()
+
+        @Volatile private var learnedAddresses: Set<InetAddress> = emptySet()
+
         /** Starts the listeners and loops. A second call does nothing. */
         suspend fun start() {
             if (!started.compareAndSet(false, true)) return
             val identity = identities.load()
             local = identity
             trust.load()
+            // A guest pairing that ended while the app was closed ends now, before anything connects.
+            trust.all().filter { GuestAccess.isExpired(it, now()) }.forEach { trust.remove(it.id) }
             val me =
                 Identity(
                     deviceId = identity.deviceId,
@@ -159,7 +175,14 @@ class DeviceManager
                     scope = appScope,
                 )
             trust.all().forEach { entity ->
-                publish(entity.id) { it.copy(name = entity.name, paired = true) }
+                publish(entity.id) {
+                    it.copy(
+                        name = entity.name,
+                        paired = true,
+                        expiresAt = entity.expiresAt,
+                        allowedPlugins = GuestAccess.allowedPlugins(entity),
+                    )
+                }
             }
 
             val tcp = TcpListener.bind()
@@ -175,10 +198,11 @@ class DeviceManager
             jobs +=
                 appScope.launch {
                     settings.customIps.collect { ips ->
-                        customAddresses =
+                        typedAddresses =
                             ips
                                 .mapNotNull { runCatching { InetAddress.getByName(it) }.getOrNull() }
                                 .toSet()
+                        customAddresses = typedAddresses + learnedAddresses
                     }
                 }
             jobs +=
@@ -211,6 +235,25 @@ class DeviceManager
             val id = local?.deviceId ?: return null
             val port = listener?.port ?: return null
             return LocalService(id, ourIdentity?.deviceName ?: "Tandem", port)
+        }
+
+        /** Addresses outside the local network that may announce and connect: remote reach sets them. */
+        fun setLearnedAddresses(addresses: Set<InetAddress>) {
+            learnedAddresses = addresses
+            customAddresses = typedAddresses + addresses
+        }
+
+        /** Sends our identity to [addresses] now, so a laptop there connects back. Returns how many were tried. */
+        fun probe(addresses: Collection<InetAddress>): Int {
+            val socket = udpSocket ?: return 0
+            val identity = ourIdentity ?: return 0
+            val port = listener?.port ?: return 0
+            if (addresses.isEmpty()) return 0
+            appScope.launch(Dispatchers.IO) {
+                val line = PacketCodec.encode(IdentityPackets.toUdp(identity, port))
+                addresses.forEach { runCatching { udp.unicast(socket, line, it) } }
+            }
+            return addresses.size
         }
 
         /** Sends our UDP identity to the broadcast address and to custom IPs. */
@@ -385,13 +428,20 @@ class DeviceManager
                     perform(device, link, actions, timestamp)
                 }
                 // Identity repeats match no plugin, so they are ignored by dispatch.
-                else -> device.plugins?.takeIf { it.link === link }?.loaded?.dispatch(packet)
+                else -> {
+                    val handled = device.plugins?.takeIf { it.link === link }?.loaded?.dispatch(packet) == true
+                    if (handled) activity.record(device.deviceId, packet.type, outgoing = false)
+                }
             }
         }
 
         /** User action: ask a connected device to pair. */
-        suspend fun requestPairing(deviceId: String) {
+        suspend fun requestPairing(
+            deviceId: String,
+            terms: GuestTerms? = null,
+        ) {
             lock.withLock {
+                terms?.let { pendingTerms[deviceId] = it }
                 val device = devices[deviceId] ?: return
                 val link = device.link?.takeIf { it.isOpen } ?: return
                 perform(device, link, device.machine.onEvent(PairingEvent.UserRequest, now()), null)
@@ -399,8 +449,12 @@ class DeviceManager
         }
 
         /** User action: accept an incoming request. */
-        suspend fun acceptPairing(deviceId: String) {
+        suspend fun acceptPairing(
+            deviceId: String,
+            terms: GuestTerms? = null,
+        ) {
             lock.withLock {
+                terms?.let { pendingTerms[deviceId] = it }
                 val device = devices[deviceId] ?: return
                 perform(device, device.link, device.machine.onEvent(PairingEvent.UserAccept, now()), null)
             }
@@ -422,9 +476,52 @@ class DeviceManager
             }
         }
 
+        /**
+         * User action: limit a paired device to [terms], from now on. A guest pairing ends after the time in
+         * [GuestTerms.durationMs]; [GuestTerms.plugins] limits what the device can use. Null fields lift the limit.
+         * The change holds on the phone only: the device still thinks it is paired.
+         */
+        suspend fun setGuestTerms(
+            deviceId: String,
+            terms: GuestTerms,
+        ) {
+            lock.withLock {
+                val entity = trust.get(deviceId) ?: return
+                val updated =
+                    entity.copy(
+                        expiresAt = GuestAccess.expiryFor(now(), terms.durationMs),
+                        allowedPlugins = GuestAccess.encode(terms.plugins),
+                    )
+                trust.store(updated)
+                publish(deviceId) {
+                    it.copy(expiresAt = updated.expiresAt, allowedPlugins = GuestAccess.allowedPlugins(updated))
+                }
+                devices[deviceId]?.let { syncPlugins(it, force = true) }
+            }
+        }
+
+        /** Unpairs every guest whose time is up. The device is told with pair:false when it is connected. */
+        private suspend fun expireGuests(current: Long) {
+            for (entity in trust.all().filter { GuestAccess.isExpired(it, current) }) {
+                val device = devices[entity.id]
+                if (device != null) {
+                    perform(device, device.link, device.machine.onEvent(PairingEvent.UserUnpair, current), null)
+                    // The state machine may have had nothing to do. The pairing still ends.
+                    if (trust.get(entity.id) != null) {
+                        trust.remove(entity.id)
+                        publish(entity.id) { it.copy(paired = false, expiresAt = null, allowedPlugins = null) }
+                    }
+                } else {
+                    trust.remove(entity.id)
+                    publish(entity.id) { it.copy(paired = false, expiresAt = null, allowedPlugins = null) }
+                }
+            }
+        }
+
         private suspend fun tick() {
             lock.withLock {
                 val current = now()
+                expireGuests(current)
                 for (device in devices.values.toList()) {
                     val deadline = device.machine.nextDeadlineMs() ?: continue
                     if (current >= deadline) {
@@ -468,6 +565,7 @@ class DeviceManager
                     PairingAction.EnteredPaired -> {
                         val current = link ?: continue
                         val peer = current.session.peer
+                        val terms = pendingTerms.remove(id)
                         trust.store(
                             TrustedDeviceEntity(
                                 id = id,
@@ -479,12 +577,26 @@ class DeviceManager
                                 pairedAt = now(),
                                 lastSeen = now(),
                                 lastAddress = current.session.remoteAddress.hostAddress,
+                                expiresAt = GuestAccess.expiryFor(now(), terms?.durationMs),
+                                allowedPlugins = GuestAccess.encode(terms?.plugins),
                             ),
                         )
-                        publish(id) { it.copy(paired = true, pairing = PairingUi.Idle) }
+                        publish(id) {
+                            it.copy(
+                                paired = true,
+                                pairing = PairingUi.Idle,
+                                expiresAt = GuestAccess.expiryFor(now(), terms?.durationMs),
+                                allowedPlugins = terms?.plugins,
+                            )
+                        }
+                        // The scope may differ from the one the plugins loaded with before pairing finished.
+                        devices[id]?.let { syncPlugins(it, force = true) }
                     }
                     PairingAction.DeleteTrust -> trust.remove(id)
-                    PairingAction.Unpaired -> publish(id) { it.copy(paired = false, pairing = PairingUi.Idle) }
+                    PairingAction.Unpaired ->
+                        publish(id) {
+                            it.copy(paired = false, pairing = PairingUi.Idle, expiresAt = null, allowedPlugins = null)
+                        }
                     PairingAction.Rejected ->
                         publish(id) { it.copy(pairing = PairingUi.Failed("Rejected on the other device")) }
                     PairingAction.Cancelled ->
@@ -515,7 +627,9 @@ class DeviceManager
                 return false
             }
             if (!Capabilities.canSend(packet.type, live.session.peer.incomingCapabilities)) return false
+            if (!sendPolicy.allows(deviceId, packet)) return false
             live.send(packet)
+            activity.record(deviceId, packet.type, outgoing = true)
             return true
         }
 
@@ -530,7 +644,10 @@ class DeviceManager
          * Brings the device's plugins in line with its link and pairing state. Plugins load when a
          * link opens or pairing completes, and unload when the link closes or the pairing ends.
          */
-        private suspend fun syncPlugins(device: Device) {
+        private suspend fun syncPlugins(
+            device: Device,
+            force: Boolean = false,
+        ) {
             val link = device.link?.takeIf { it.isOpen }
             val paired = trust.get(device.deviceId) != null
             val current = device.plugins
@@ -539,7 +656,7 @@ class DeviceManager
                 current?.loaded?.destroy()
                 return
             }
-            if (current != null && current.link === link && current.paired == paired) return
+            if (!force && current != null && current.link === link && current.paired == paired) return
             device.plugins = null
             current?.loaded?.destroy()
 
@@ -550,6 +667,8 @@ class DeviceManager
                         deviceId = id,
                         scope = scope,
                         peerIncoming = { device.link?.session?.peer?.incomingCapabilities.orEmpty() },
+                        policy = sendPolicy,
+                        activity = activity,
                         sender = { packet ->
                             val live = device.link?.takeIf { it.isOpen }
                             if (live == null) {

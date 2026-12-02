@@ -4,20 +4,13 @@
 package app.tandem.ui.remote
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.material3.FilterChip
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,9 +21,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -50,24 +43,29 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.tandem.R
 import app.tandem.designsystem.icon.TandemIcons
 import app.tandem.state.PointerButton
-import kotlin.math.hypot
-import kotlinx.coroutines.withTimeoutOrNull
 import app.tandem.state.RemoteKey
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.math.hypot
 
 /** Route entry for the Remote tab. */
 @Composable
 fun RemoteEntry(
     onPresenter: () -> Unit,
     onCommands: () -> Unit,
+    onDeck: () -> Unit = {},
     viewModel: RemoteViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -86,6 +84,8 @@ fun RemoteEntry(
         onKey = viewModel::pressKey,
         onPresenter = onPresenter,
         onCommands = onCommands,
+        onDeck = onDeck,
+        keyboardExtra = { DictationButton(onText = viewModel::dictated) },
     )
 }
 
@@ -106,12 +106,19 @@ fun RemoteScreen(
     onKey: (RemoteKey) -> Unit,
     onPresenter: () -> Unit,
     onCommands: () -> Unit,
+    onDeck: (() -> Unit)? = null,
+    keyboardExtra: @Composable () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.remote_title)) },
                 actions = {
+                    if (onDeck != null) {
+                        IconButton(onClick = onDeck) {
+                            Icon(TandemIcons.Apps, contentDescription = stringResource(R.string.remote_deck))
+                        }
+                    }
                     IconButton(onClick = onPresenter) {
                         Icon(TandemIcons.Slideshow, contentDescription = stringResource(R.string.remote_presenter))
                     }
@@ -162,7 +169,7 @@ fun RemoteScreen(
                 RemoteMode.Trackpad ->
                     TrackpadContent(state, onPointerSpeed, onPointerDrag, onClick, onDoubleClick, onHold, onScroll)
                 RemoteMode.Keyboard ->
-                    KeyboardContent(state, onTypedChange, onSendTyped, onToggleModifier, onKey)
+                    KeyboardContent(state, onTypedChange, onSendTyped, onToggleModifier, onKey, keyboardExtra)
             }
         }
     }
@@ -255,8 +262,10 @@ private fun KeyboardContent(
     onSendTyped: () -> Unit,
     onToggleModifier: (TrackpadLogic.Modifier) -> Unit,
     onKey: (RemoteKey) -> Unit,
+    extra: @Composable () -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        extra()
         OutlinedTextField(
             value = state.typed,
             onValueChange = onTypedChange,

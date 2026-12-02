@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package app.tandem.plugins.notifications
 
+import android.app.KeyguardManager
 import android.content.Context
 import android.os.PowerManager
 import app.tandem.core.data.NotifAppRuleDao
 import app.tandem.core.data.NotifAppRuleEntity
+import app.tandem.core.data.NotifDelivery
 import app.tandem.core.data.NotifRule
 import app.tandem.core.data.SettingsStore
 import app.tandem.core.device.DeviceManager
@@ -43,6 +45,24 @@ class AndroidNotificationPolicy
         override suspend fun screenOffOnly(): Boolean = settings.notifScreenOffOnly.first()
 
         override fun isScreenOn(): Boolean = context.getSystemService(PowerManager::class.java).isInteractive
+
+        override suspend fun deliveryFor(packageName: String): NotifDelivery =
+            rules.get(packageName)?.delivery ?: NotifDelivery.DEFAULT
+
+        override suspend fun quietNow(): Boolean {
+            if (!settings.notifQuietEnabled.first()) return false
+            val now = java.time.LocalTime.now()
+            return QuietHours.contains(
+                now.hour * 60 + now.minute,
+                settings.notifQuietStart.first(),
+                settings.notifQuietEnd.first(),
+            )
+        }
+
+        override fun isPhoneInUse(): Boolean =
+            isScreenOn() && !context.getSystemService(KeyguardManager::class.java).isKeyguardLocked
+
+        override suspend fun bundleBursts(): Boolean = settings.notifBundleBursts.first()
     }
 
 /** Resolves the real sender on first use. */

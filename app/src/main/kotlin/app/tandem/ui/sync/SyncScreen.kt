@@ -3,10 +3,9 @@
 
 package app.tandem.ui.sync
 
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -28,11 +27,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -40,12 +39,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.tandem.R
-import app.tandem.designsystem.component.accessibleName
 import app.tandem.designsystem.component.LeadingTile
 import app.tandem.designsystem.component.PermissionBanner
 import app.tandem.designsystem.component.SectionHeader
 import app.tandem.designsystem.component.TandemListRow
 import app.tandem.designsystem.component.TandemTag
+import app.tandem.designsystem.component.accessibleName
 import app.tandem.designsystem.icon.TandemIcons
 import app.tandem.state.CallsSmsSettings
 import app.tandem.state.HandledItem
@@ -69,6 +68,12 @@ fun SyncEntry(viewModel: SyncViewModel = hiltViewModel()) {
         onCallAlerts = viewModel::setCallAlerts,
         onPauseMedia = viewModel::setPauseMediaOnCall,
         onDismissSmsBanner = viewModel::dismissSmsBanner,
+        notificationsExtra = {
+            MirroringSettingsCard()
+            SyncPolicyCard()
+            LaptopAlertCard()
+        },
+        callsExtra = { OtpSettingsCard() },
     )
 }
 
@@ -85,6 +90,8 @@ fun SyncScreen(
     onCallAlerts: (Boolean) -> Unit,
     onPauseMedia: (Boolean) -> Unit,
     onDismissSmsBanner: () -> Unit,
+    notificationsExtra: @Composable () -> Unit = {},
+    callsExtra: @Composable () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
@@ -135,6 +142,7 @@ fun SyncScreen(
                         onScreenOffOnly = onScreenOffOnly,
                         onToggleCategory = onToggleCategory,
                         onAppEnabled = onAppEnabled,
+                        extra = notificationsExtra,
                     )
                 SyncTab.CallsAndSms ->
                     CallsContent(
@@ -143,6 +151,7 @@ fun SyncScreen(
                         onCallAlerts = onCallAlerts,
                         onPauseMedia = onPauseMedia,
                         onDismissSmsBanner = onDismissSmsBanner,
+                        extra = callsExtra,
                     )
             }
         }
@@ -158,6 +167,7 @@ private fun NotificationsContent(
     onScreenOffOnly: (Boolean) -> Unit,
     onToggleCategory: (SyncCategory) -> Unit,
     onAppEnabled: (String, Boolean) -> Unit,
+    extra: @Composable () -> Unit,
 ) {
     Column(modifier = Modifier.padding(top = 8.dp)) {
         val context = androidx.compose.ui.platform.LocalContext.current
@@ -230,6 +240,7 @@ private fun NotificationsContent(
                 },
             )
         }
+        extra()
     }
 }
 
@@ -240,6 +251,7 @@ private fun CallsContent(
     onCallAlerts: (Boolean) -> Unit,
     onPauseMedia: (Boolean) -> Unit,
     onDismissSmsBanner: () -> Unit,
+    extra: @Composable () -> Unit,
 ) {
     val calls: CallsSmsSettings = state.calls
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -296,6 +308,7 @@ private fun CallsContent(
 
         SectionHeader(stringResource(R.string.calls_handled_header))
         state.handled.forEach { item -> HandledRow(item) }
+        extra()
     }
 }
 

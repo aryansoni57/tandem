@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tandem UI Mockup</title>
+<meta name="description" content="Static mockup of a new Tandem (KDE Connect for Android) interface, covering every feature in FEATURES.md.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+</head>
+<body data-online="true" data-empty="false">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon sprite: one stroke set, 24px grid -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h12M11 6l6 6-6 6"/><path d="M20 5v14"/></symbol>
+    <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></symbol>
+    <symbol id="i-control" viewBox="0 0 24 24"><path d="M5 4l13 7-6 1.5L9.5 19z"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="12" r="2.5"/><path d="M8 12h8"/></symbol>
+    <symbol id="i-shade" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M9 14l3 3 3-3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7"/></symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24"><path d="M6 15V11a6 6 0 0 1 12 0v4l1.5 2h-15z"/><path d="M10 20h4M3 8.5a9 9 0 0 1 2.5-4M21 8.5a9 9 0 0 0-2.5-4"/></symbol>
+    <symbol id="i-ping" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.5 5.5 0 0 0 0 8M16 8a5.5 5.5 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="1.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M3.5 16l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.2"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V8M7 13l5-5 5 5M5 4h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-guest" viewBox="0 0 24 24"><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 19.5a6.5 6.5 0 0 1 11-4.5"/><circle cx="17.5" cy="17" r="3"/><path d="M17.5 15.5V17l1 .8"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-up2" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6v12l-9-6z" fill="currentColor" stroke="none"/><path d="M6 6v12" stroke-width="2.25"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6v12l9-6z" fill="currentColor" stroke="none"/><path d="M18 6v12" stroke-width="2.25"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7V18.5h17V8.5H12L10 6H3.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="0.8" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-trackpad" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 15h17M12 15v5"/></symbol>
+    <symbol id="i-presenter" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M12 15v5M8.5 20h7"/><circle cx="15" cy="9.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M7 10l3 2.5L7 15M12.5 15h4.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><path d="M4 14h4M10 8h4M16 16h4"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.5a7.5 7.5 0 1 0 10 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h4L9 5.5h6L16.5 8h4v11h-17z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3.5 5h17v4h-17zM5 9v10h14V9M10 13h4"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24"><path d="M8 3h8l-1 6h-6zM9 9h6v12H9zM12 13v3"/></symbol>
+    <symbol id="i-vibrate" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="1.5"/><path d="M4 8v8M20 8v8"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 2.5h4"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path d="M12 3c-2.2 0-3.3 1.8-3.3 4.3 0 1.6-.4 2.6-1.6 4.2C5.8 13.2 5 15 5.5 17c.4 1.5 1.8 2.2 3 1.6M12 3c2.2 0 3.3 1.8 3.3 4.3 0 1.6.4 2.6 1.6 4.2 1.3 1.7 2.1 3.5 1.6 5.5-.4 1.5-1.8 2.2-3 1.6"/><path d="M8.5 19c1 1.3 2.2 1.5 3.5 1.5s2.5-.2 3.5-1.5"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5.5l7-1v7H4zM13 4.2l7-1V11.5h-7zM4 13.5h7v6l-7-1zM13 13.5h7v7.3l-7-1z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.5 3.5c-1.2.1-2.5.9-3 2.2M16.5 8c-1.6 0-2.4.9-4.2.9S9.5 8 8 8C5.8 8 4 9.9 4 13c0 3.9 2.6 8 4.4 8 1.3 0 1.8-.8 3.6-.8s2.2.8 3.6.8c1.6 0 3.2-3 3.8-4.8-2.6-1.2-3-5.4-.3-6.9-.8-1-1.9-1.3-2.6-1.3z"/></symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+  <!-- Rail (tablet and desktop) -->
+  <nav class="rail" aria-label="Main">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--ink)"/><circle cx="9" cy="14" r="3" fill="var(--bg)"/><circle cx="19" cy="14" r="3" fill="var(--accent)"/><path d="M12 14h4" stroke="var(--bg)" stroke-width="2"/></svg>
+      <span>Tandem</span>
+    </div>
+    <button class="railbtn" aria-label="Laptop" data-go="laptop" aria-current="page"><svg aria-hidden="true" class="ico"><use href="#i-laptop"/></svg><span class="lbl">Laptop</span></button>
+    <button class="railbtn" aria-label="Send" data-go="send"><svg aria-hidden="true" class="ico"><use href="#i-send"/></svg><span class="lbl">Send</span></button>
+    <button class="railbtn" aria-label="Mirror" data-go="mirror"><svg aria-hidden="true" class="ico"><use href="#i-mirror"/></svg><span class="lbl">Mirror</span></button>
+    <button class="railbtn" aria-label="Control" data-go="control"><svg aria-hidden="true" class="ico"><use href="#i-control"/></svg><span class="lbl">Control</span></button>
+    <button class="railbtn" aria-label="Devices" data-go="devices"><svg aria-hidden="true" class="ico"><use href="#i-devices"/></svg><span class="lbl">Devices</span></button>
+    <button class="railbtn" aria-label="Rules" data-go="rules"><svg aria-hidden="true" class="ico"><use href="#i-rules"/></svg><span class="lbl">Rules</span></button>
+    <div class="rail-label">Outside the app</div>
+    <button class="railbtn" aria-label="Phone surfaces" data-go="system"><svg aria-hidden="true" class="ico"><use href="#i-shade"/></svg><span class="lbl">Phone surfaces</span></button>
+    <div class="rail-foot">KDE Connect protocol 8 · works with the stock desktop app</div>
+  </nav>
+
+  <div>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--ink)"/><circle cx="9" cy="14" r="3" fill="var(--bg)"/><circle cx="19" cy="14" r="3" fill="var(--accent)"/><path d="M12 14h4" stroke="var(--bg)" stroke-width="2"/></svg>
+        <span>Tandem</span>
+      </div>
+      <div class="spacer"></div>
+      <label class="devswitch" title="Device you are controlling">
+        <span class="dot ok live-only"></span><span class="dot off-only"></span>
+        <span class="sr-only">Active device</span>
+        <select id="deviceSelect" name="deviceSelect">
+          <option value="studio">studio-thinkpad</option>
+          <option value="office">office-desktop</option>
+        </select>
+        <svg aria-hidden="true" class="ico ico-sm" style="margin-left:-14px;pointer-events:none"><use href="#i-chev"/></svg>
+      </label>
+      <button class="iconbtn" data-go="system" aria-label="Phone surfaces" id="sysBtnTop"><svg aria-hidden="true" class="ico"><use href="#i-shade"/></svg></button>
+    </header>
+
+    <main id="main">
+
+<!-- ===================== LAPTOP ===================== -->
+<section class="screen is-active" id="s-laptop" aria-labelledby="h-laptop">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-laptop">Laptop</h1>
+      <p>Everything about the computer this phone is linked to.</p>
+    </div>
+    <button class="btn btn-primary" data-open="shareSheet" data-feature="F27"><svg aria-hidden="true" class="ico"><use href="#i-send"/></svg>Send to laptop</button>
+  </div>
+
+  <div class="grid cols-main">
+    <div class="stack">
+      <div class="panel hero" data-feature="F20 F15">
+        <div class="hero-top">
+          <div class="link" aria-hidden="true">
+            <span class="node"><svg aria-hidden="true" class="ico"><use href="#i-phone"/></svg></span>
+            <span class="wire"></span>
+            <span class="node"><svg aria-hidden="true" class="ico"><use href="#i-laptop"/></svg></span>
+          </div>
+          <div>
+            <div class="name" data-bind="devName">studio-thinkpad</div>
+            <div class="status" style="margin-top:6px">
+              <span class="live-only" style="display:flex;align-items:center;gap:8px"><span class="dot ok"></span>Connected · Wi‑Fi · encrypted</span>
+              <span class="off-only" style="display:flex;align-items:center;gap:8px"><span class="dot"></span>Paired, not connected</span>
+            </div>
+            <div class="policy-line" id="policyLine" data-feature="F116" role="status"></div>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric" data-feature="F31">
+            <div class="k">Laptop battery</div>
+            <div class="v live-only">76%</div><div class="v off-only">—</div>
+            <div class="s live-only"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-bolt"/></svg>Charging</div>
+            <div class="s off-only">Unknown until it connects</div>
+            <div class="batt live-only"><span style="width:76%"></span></div>
+          </div>
+          <div class="metric" data-feature="F33">
+            <div class="k">Screen</div>
+            <div class="v" id="lockValue"><span class="live-only">Unlocked</span><span class="off-only">—</span></div>
+            <div class="s" id="lockSub"><span class="live-only">Reported by the laptop</span><span class="off-only">Not connected</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sec">Quick actions</h2>
+        <div class="actions-grid">
+          <button class="act" data-go="send" data-scroll="transfers" data-feature="F21"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-file"/></svg>Send file</button>
+          <button class="act" data-go="send" data-scroll="clipboard" data-feature="F22"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-clip"/></svg>Clipboard</button>
+          <button class="act" data-go="control" data-sub="trackpad" data-feature="F23"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-trackpad"/></svg>Trackpad</button>
+          <button class="act needs-online" id="lockBtn" data-feature="F24 F32"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-lock"/></svg><span>Lock laptop</span></button>
+          <button class="act needs-online" id="ringBtn" data-feature="F34"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-ring"/></svg><span>Ring laptop</span></button>
+          <button class="act needs-online" id="pingBtn" data-feature="F28"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-ping"/></svg>Ping</button>
+        </div>
+      </div>
+
+      <div class="panel" data-feature="F25">
+        <div class="nowstrip live-only">
+          <span class="cover"><svg aria-hidden="true" class="ico"><use href="#i-music"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600" class="np-title">Glasswork</div>
+            <div class="note"><span class="np-artist">Odessa Lane</span> · playing on laptop</div>
+          </div>
+          <button class="iconbtn np-toggle" aria-label="Pause"><svg aria-hidden="true" class="ico"><use href="#i-pause"/></svg></button>
+          <button class="btn btn-sm btn-ghost" data-go="control" data-sub="media">Open</button>
+        </div>
+        <div class="nowstrip off-only">
+          <span class="cover" style="background:var(--surface-2);color:var(--ink-3)"><svg aria-hidden="true" class="ico"><use href="#i-music"/></svg></span>
+          <div class="note">Nothing playing on the laptop</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel panel-flush" data-feature="F26">
+        <div style="padding:16px 16px 0"><h2 class="sec">Today</h2></div>
+        <ul class="list" id="todayList"></ul>
+      </div>
+      <div class="panel" data-feature="F30">
+        <div class="row" style="padding:0;min-height:0">
+          <span class="glyph"><svg aria-hidden="true" class="ico"><use href="#i-phone"/></svg></span>
+          <div class="grow">
+            <div class="t">This phone's battery is shared</div>
+            <div class="d">64% · not charging · sent on connect and on change. The laptop warns when it runs low.</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-feature="F123">
+        <div class="row" style="padding-top:0">
+          <div class="grow"><div class="t">Laptop battery alert</div><div class="d">Warn once when the laptop drops below <strong id="alertVal">20%</strong>, again only after it charges</div></div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Laptop battery alert" id="alertSwitch"></button>
+        </div>
+        <label class="sr-only" for="alertLevel">Alert level</label>
+        <input type="range" id="alertLevel" name="alertLevel" min="5" max="50" step="5" value="20">
+      </div>
+      <div class="panel panel-flush" data-feature="F124">
+        <div style="padding:16px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h2 class="sec" style="margin:0">Rules</h2>
+          <button class="btn btn-sm btn-ghost" data-go="rules">Manage</button>
+        </div>
+        <ul class="list" id="rulesMini"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEND ===================== -->
+<section class="screen" id="s-send" aria-labelledby="h-send">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-send">Send</h1>
+      <p>Files, links, text and the clipboard, both ways.</p>
+    </div>
+    <div class="btnrow">
+      <button class="btn" data-open="shareSheet" data-feature="F38 F39">From another app</button>
+      <button class="btn btn-primary needs-online" id="pickFiles" data-feature="F40 F21"><svg aria-hidden="true" class="ico"><use href="#i-file"/></svg>Choose files</button>
+    </div>
+  </div>
+
+  <div class="grid cols-main">
+    <div class="stack">
+      <div class="panel" data-feature="F42">
+        <label class="lbl" for="linkInput">Link to open on laptop</label>
+        <form class="field" id="linkForm" novalidate>
+          <input id="linkInput" name="linkInput" type="url" inputmode="url" autocomplete="off" placeholder="https://example.org…" aria-describedby="linkErr">
+          <button class="btn btn-ink needs-online" type="submit"><svg aria-hidden="true" class="ico"><use href="#i-link"/></svg>Send link</button>
+        </form>
+        <div class="field-err" id="linkErr" aria-live="polite"></div>
+      </div>
+
+      <div class="panel panel-flush" id="transfers" data-feature="F46 F47 F48 F43 F44 F45">
+        <div style="padding:16px 16px 0;display:flex;justify-content:space-between;align-items:center">
+          <h2 class="sec" style="margin:0">Transfers</h2>
+          <span class="note">Received files go to Downloads/Tandem</span>
+        </div>
+        <ul class="list" id="transferList" style="margin-top:8px"></ul>
+      </div>
+
+      <div class="panel" id="autosend" data-feature="F127 F128">
+        <h2 class="sec">New pictures</h2>
+        <div class="row" style="padding-top:0">
+          <div class="grow"><div class="t">Send new pictures to laptop</div><div class="d">Offers pictures you take from now on. Older pictures are not sent.</div></div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Send new pictures to laptop" data-toggle="autosend"></button>
+        </div>
+        <div id="autosendBody">
+          <div class="chips" role="group" aria-label="Folders" style="padding:4px 0 12px">
+            <button class="chip" aria-pressed="true" data-chiptoggle><svg aria-hidden="true" class="ico ico-sm"><use href="#i-camera"/></svg>Camera</button>
+            <button class="chip" aria-pressed="true" data-chiptoggle><svg aria-hidden="true" class="ico ico-sm"><use href="#i-image"/></svg>Screenshots</button>
+          </div>
+          <div class="row">
+            <div class="grow"><div class="t">Send without asking</div><div class="d">Off: a notice asks first, with a Send button</div></div>
+            <button class="switch" role="switch" aria-checked="false" aria-label="Send without asking"></button>
+          </div>
+          <div class="row">
+            <div class="grow"><div class="t">Only while charging</div><div class="d">Saves battery and data on the go</div></div>
+            <button class="switch" role="switch" aria-checked="false" aria-label="Only while charging"></button>
+          </div>
+          <div class="row">
+            <div class="grow"><div class="t">Only on one Wi‑Fi</div><div class="d">Home-5G</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Only on one Wi-Fi"></button>
+          </div>
+          <p class="note" style="margin-top:8px">If you gave access to selected pictures only, just those can be found. Pictures wait until a laptop is connected, for up to a day.</p>
+        </div>
+      </div>
+
+      <div class="panel" id="storage" data-feature="F49 F50 F51 F52">
+        <h2 class="sec">Phone storage on laptop</h2>
+        <div class="banner" id="filesBanner">
+          <svg aria-hidden="true" class="ico"><use href="#i-warn"/></svg>
+          <div>
+            Allow “all files access” for Tandem, or the laptop cannot see these folders.
+            <div class="actions"><button class="btn btn-sm btn-ink" id="grantFiles">Allow access</button></div>
+          </div>
+        </div>
+        <div class="row" style="padding-top:0">
+          <div class="grow">
+            <div class="t">Let laptop browse files</div>
+            <div class="d">Mounted as <span class="mono">~/Phone</span> over SFTP · new password each time</div>
+          </div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Let laptop browse files" data-toggle="storage"></button>
+        </div>
+        <div id="storageBody">
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-top:4px"><span>41 GB used</span><span class="muted">128 GB</span></div>
+          <div class="batt" style="height:8px"><span style="width:32%"></span></div>
+          <div style="margin-top:16px" class="chips" id="folderChips"></div>
+          <div class="btnrow" style="margin-top:12px">
+            <button class="btn btn-sm" id="addFolderBtn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-plus"/></svg>Folder</button>
+          </div>
+          <div id="addFolderMenu" class="chips hidden" style="margin-top:8px" role="group" aria-label="Share a folder"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel" id="clipboard" data-feature="F53 F54">
+        <h2 class="sec">Shared clipboard</h2>
+        <div class="row" style="padding-top:0">
+          <div class="grow">
+            <div class="t">Auto-sync</div>
+            <div class="d">Copy on one device, paste on the other</div>
+          </div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Clipboard auto-sync" data-toggle="autosync"></button>
+        </div>
+        <button class="btn btn-ink needs-online" id="sendClip" style="width:100%;margin-top:8px"><svg aria-hidden="true" class="ico"><use href="#i-up"/></svg>Send current clipboard</button>
+      </div>
+
+      <div class="panel panel-flush" data-feature="F57 F58 F59 F60 F56">
+        <div style="padding:16px 16px 8px">
+          <h2 class="sec" style="margin-top:0">History</h2>
+          <div class="search" data-feature="F58">
+            <svg aria-hidden="true" class="ico"><use href="#i-search"/></svg>
+            <input autocomplete="off" type="search" id="clipSearch" name="clipSearch" placeholder="Search clipboard…" aria-label="Search clipboard">
+          </div>
+          <div class="seg seg-wide" role="tablist" aria-label="Filter clipboard" style="margin-top:12px" data-feature="F59">
+            <button role="tab" aria-selected="true" data-clipf="all">All</button>
+            <button role="tab" aria-selected="false" data-clipf="laptop">From laptop</button>
+            <button role="tab" aria-selected="false" data-clipf="phone">From phone</button>
+          </div>
+        </div>
+        <ul class="list" id="clipList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MIRROR ===================== -->
+<section class="screen" id="s-mirror" aria-labelledby="h-mirror">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-mirror">Mirror</h1>
+      <p>What the laptop shows from this phone.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Mirror sections">
+      <button role="tab" aria-selected="true" data-mtab="notif" aria-controls="m-notif"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-mirror"/></svg>Notifications</button>
+      <button role="tab" aria-selected="false" data-mtab="calls" aria-controls="m-calls"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-call"/></svg>Calls and texts</button>
+      <button role="tab" aria-selected="false" data-mtab="otp" aria-controls="m-otp"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-key"/></svg>Codes</button>
+    </div>
+  </div>
+
+  <div id="m-notif" role="tabpanel">
+    <div class="banner" id="notifBanner" data-feature="F68">
+      <svg aria-hidden="true" class="ico"><use href="#i-warn"/></svg>
+      <div>Allow notification access so Tandem can show your phone's notifications on the laptop.
+        <div class="actions"><button class="btn btn-sm btn-ink" data-dismiss="notifBanner">Open settings</button></div>
+      </div>
+    </div>
+    <div class="grid cols-main">
+      <div class="stack">
+        <div class="panel">
+          <div class="row" style="padding-top:0" data-feature="F61">
+            <div class="grow"><div class="t">Show on laptop</div><div class="d">Notifications appear on the laptop with their app icon</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Show notifications on laptop" data-toggle="notif"></button>
+          </div>
+          <div class="row" data-feature="F62">
+            <div class="grow"><div class="t">Only when screen is off</div><div class="d">Avoid double alerts while you hold the phone</div></div>
+            <button class="switch" role="switch" aria-checked="false" aria-label="Only when screen is off"></button>
+          </div>
+          <div class="row" data-feature="F109">
+            <div class="grow"><div class="t">Quiet hours</div><div class="d">No notifications on the laptop at night, except apps set to always</div>
+              <div class="timerow" id="quietTimes">
+                <label>From <input autocomplete="off" type="time" id="quietFrom" name="quietFrom" value="22:30"></label>
+                <label>Until <input autocomplete="off" type="time" id="quietTo" name="quietTo" value="07:00"></label>
+              </div>
+            </div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Quiet hours" data-toggle="quiet"></button>
+          </div>
+          <div class="row" data-feature="F110">
+            <div class="grow"><div class="t">Bundle bursts</div><div class="d">Replace a flood from one app with a single summary</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Bundle bursts"></button>
+          </div>
+        </div>
+
+        <div class="panel panel-flush" data-feature="F63">
+          <div style="padding:16px 16px 8px">
+            <h2 class="sec" style="margin-top:0">Apps <span class="note" id="appCount"></span></h2>
+            <p class="note" style="margin:-4px 0 12px" data-feature="F108">Tap an app to change when it reaches the laptop.</p>
+            <div class="chips" role="group" aria-label="Filter apps by category">
+              <button class="chip" aria-pressed="true" data-cat="all">All</button>
+              <button class="chip" aria-pressed="false" data-cat="Messaging">Messaging</button>
+              <button class="chip" aria-pressed="false" data-cat="Work">Work</button>
+              <button class="chip" aria-pressed="false" data-cat="Shopping">Shopping</button>
+            </div>
+          </div>
+          <ul class="list" id="appList"></ul>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="panel" data-feature="F64 F65 F66">
+          <h2 class="sec">On the laptop</h2>
+          <div class="desk" id="deskNotif">
+            <div class="desk-head"><span class="glyph" style="width:24px;height:24px;font-size:11px">S</span><span class="grow">Signal · from this phone</span><button class="iconbtn" style="width:32px;height:32px" id="deskDismiss" aria-label="Dismiss on laptop"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-x"/></svg></button></div>
+            <div style="font-weight:600;font-size:14px">Priya Nair</div>
+            <div style="font-size:14px;color:var(--ink-2)">Are you bringing the projector cable?</div>
+            <form class="field" style="margin-top:12px" id="replyForm">
+              <input autocomplete="off" id="replyInput" name="replyInput" placeholder="Reply from laptop…" aria-label="Reply from laptop">
+              <button class="btn btn-sm btn-ink" type="submit">Reply</button>
+            </form>
+            <div class="btnrow" style="margin-top:8px">
+              <button class="btn btn-sm" data-toast="Mark as read ran on the phone">Mark as read</button>
+              <button class="btn btn-sm" data-toast="Like ran on the phone">Like</button>
+            </div>
+          </div>
+          <div class="desk hidden" id="deskGone"><div class="note">Dismissed on the laptop, so it is gone from the phone too.</div><button class="btn btn-sm" style="margin-top:8px" id="deskRestore">Show again</button></div>
+          <ul class="note" style="margin:16px 0 0;padding-left:18px;display:grid;gap:4px">
+            <li>Replies are sent through the chat app on the phone.</li>
+            <li>Action buttons run on the phone.</li>
+            <li>Dismiss on either side and it goes on both.</li>
+            <li data-feature="F67">Missed while away: 3 sent once when the laptop reconnects.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-otp" role="tabpanel" class="hidden">
+    <div class="grid cols-main">
+      <div class="panel" data-feature="F104 F105 F107">
+        <div class="row" style="padding-top:0">
+          <div class="grow"><div class="t">Send codes to laptop</div><div class="d">Copies login codes from texts and chosen apps to your laptop clipboard. Off until you turn it on.</div></div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Send codes to laptop" data-toggle="otp"></button>
+        </div>
+        <div id="otpBody">
+          <div class="row">
+            <div class="grow"><div class="t">From texts</div><div class="d">Look for codes in texts you receive</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Codes from texts"></button>
+          </div>
+          <button class="row rowbtn" data-open="otpApps">
+            <span class="grow"><span class="t" style="display:block">From apps</span><span class="d" style="display:block" id="otpAppsNote">2 apps are scanned. Tap to choose.</span></span>
+            <svg aria-hidden="true" class="ico"><use href="#i-chev"/></svg>
+          </button>
+          <div class="row">
+            <div class="grow"><div class="t">Clear after a minute</div><div class="d">Empties the laptop clipboard again, but only if you did not copy something else</div></div>
+            <button class="switch" role="switch" aria-checked="false" aria-label="Clear after a minute"></button>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-feature="F106">
+        <h2 class="sec">When a code arrives</h2>
+        <div class="desk">
+          <div class="desk-head"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-key"/></svg><span class="grow">Tandem · on this phone</span><span>now</span></div>
+          <div style="font-weight:600;font-size:14px">Code sent to studio-thinkpad</div>
+          <div class="note">Tap Undo to clear the laptop clipboard</div>
+          <div class="btnrow" style="margin-top:8px"><button class="btn btn-sm" id="otpUndo">Undo</button></div>
+        </div>
+        <p class="note" style="margin-top:12px">The code itself never shows in the notice, and is never kept in clipboard history or the activity log.</p>
+        <button class="btn btn-sm" style="margin-top:12px" id="otpDemo"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-chat"/></svg>Try with a sample text</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-calls" role="tabpanel" class="hidden">
+    <div class="grid cols-main">
+      <div class="stack">
+        <div class="banner" id="smsBanner" data-feature="F74">
+          <svg aria-hidden="true" class="ico"><use href="#i-warn"/></svg>
+          <div>Allow SMS access so you can read and send texts from your laptop.
+            <div class="actions"><button class="btn btn-sm btn-ink" data-dismiss="smsBanner">Allow</button><button class="btn btn-sm" data-dismiss="smsBanner">Not now</button></div>
+          </div>
+        </div>
+        <div class="banner" id="callBanner" data-feature="F74">
+          <svg aria-hidden="true" class="ico"><use href="#i-warn"/></svg>
+          <div>Allow phone, call log and contacts access so Tandem can show who is calling on your laptop.
+            <div class="actions"><button class="btn btn-sm btn-ink" data-dismiss="callBanner">Allow</button></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row" style="padding-top:0" data-feature="F69">
+            <div class="grow"><div class="t">Text from laptop</div><div class="d">The laptop reads your conversations and sends texts through this phone</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Text from laptop"></button>
+          </div>
+          <div class="row" data-feature="F70 F71">
+            <div class="grow"><div class="t">Incoming call alerts</div><div class="d">Show calls on the laptop, and mute the ringer from there</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Incoming call alerts"></button>
+          </div>
+          <div class="row" data-feature="F72">
+            <div class="grow"><div class="t">Pause media on call</div><div class="d">Pause the laptop's player while a call rings</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Pause media on call"></button>
+          </div>
+        </div>
+        <div class="panel panel-flush" data-feature="F73">
+          <div style="padding:16px 16px 0"><h2 class="sec" style="margin-top:0">Handled on laptop today</h2></div>
+          <ul class="list">
+            <li class="item"><span class="glyph">PN</span><div class="grow"><div class="t">Priya Nair</div><div class="d">Running 10 min late, start without me</div></div><div class="end"><span class="tag">SMS</span><span class="note">09:50</span></div></li>
+            <li class="item"><span class="glyph"><svg aria-hidden="true" class="ico"><use href="#i-call"/></svg></span><div class="grow"><div class="t">Unknown number</div><div class="d">Rang 3 times</div></div><div class="end"><span class="tag tag-danger">Missed</span><span class="note">08:12</span></div></li>
+            <li class="item"><span class="glyph">DS</span><div class="grow"><div class="t">Dev Sharma</div><div class="d">2 texts, replied from laptop</div></div><div class="end"><span class="tag">Messages</span><span class="note">07:30</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="panel" data-feature="F70 F71">
+          <h2 class="sec">On the laptop</h2>
+          <div class="desk">
+            <div class="desk-head"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-call"/></svg><span class="grow" id="callState">Incoming call</span></div>
+            <div style="font-weight:600">Priya Nair</div>
+            <div class="note">Mobile · from this phone</div>
+            <div class="btnrow" style="margin-top:12px">
+              <button class="btn btn-sm" id="muteRinger"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-mute"/></svg>Mute ringer</button>
+            </div>
+          </div>
+          <div class="seg" role="group" aria-label="Call state preview" style="margin-top:12px">
+            <button aria-pressed="true" data-call="Incoming call">Ringing</button>
+            <button aria-pressed="false" data-call="Talking">Talking</button>
+            <button aria-pressed="false" data-call="Missed call">Missed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTROL ===================== -->
+<section class="screen" id="s-control" aria-labelledby="h-control">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-control">Control</h1>
+      <p>Drive the laptop from the phone.</p>
+    </div>
+  </div>
+  <div class="seg" role="tablist" aria-label="Control tools" style="margin-bottom:24px">
+    <button role="tab" aria-selected="true" data-ctab="trackpad"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-trackpad"/></svg>Trackpad</button>
+    <button role="tab" aria-selected="false" data-ctab="keyboard"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-keyboard"/></svg>Keyboard</button>
+    <button role="tab" aria-selected="false" data-ctab="deck"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-grid"/></svg>Deck</button>
+    <button role="tab" aria-selected="false" data-ctab="media"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-music"/></svg>Media</button>
+    <button role="tab" aria-selected="false" data-ctab="presenter"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-presenter"/></svg>Presenter</button>
+    <button role="tab" aria-selected="false" data-ctab="commands"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-terminal"/></svg>Commands</button>
+    <button role="tab" aria-selected="false" data-ctab="volume"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-sliders"/></svg>Sound</button>
+  </div>
+
+  <div class="off-only panel empty" style="margin-bottom:16px">
+    <svg aria-hidden="true" class="ico"><use href="#i-wifi"/></svg>
+    <strong>office-desktop is not connected</strong>
+    Remote control needs a connected laptop. Pick studio-thinkpad at the top, or check that both are on the same Wi‑Fi.
+  </div>
+
+  <!-- trackpad -->
+  <div class="ctab" id="c-trackpad">
+    <div class="grid cols-main">
+      <div>
+        <div class="pad" id="pad" data-feature="F75 F76 F77 F78" tabindex="0" aria-label="Trackpad surface">
+          <div class="pad-readout" id="padReadout">Ready</div>
+          <div class="touch" id="touch"></div>
+          <div class="pad-hint">Slide to move · tap to click · tap twice to double-click
+Two fingers (or the mouse wheel) to scroll · hold, then drag</div>
+        </div>
+        <div class="mouse-btns" data-feature="F79">
+          <button class="btn" data-click="Left">Left</button>
+          <button class="btn" data-click="Middle">Middle</button>
+          <button class="btn" data-click="Right">Right</button>
+        </div>
+      </div>
+      <div class="panel" data-feature="F80">
+        <label class="lbl" for="speed">Pointer speed</label>
+        <input type="range" id="speed" name="speed" min="1" max="10" value="5">
+        <div style="display:flex;justify-content:space-between" class="note"><span>Slow</span><span id="speedVal">5</span><span>Fast</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- keyboard -->
+  <div class="ctab hidden" id="c-keyboard">
+    <div class="grid cols-main">
+      <div class="panel" data-feature="F81">
+        <label class="lbl" for="typeInput">Type on laptop</label>
+        <textarea class="input" id="typeInput" name="typeInput" rows="4" style="width:100%;resize:vertical" placeholder="Text is typed where the laptop's cursor is"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;flex-wrap:wrap">
+          <span class="note">A new line is sent as Enter.</span>
+          <span class="btnrow">
+            <button class="btn needs-online" id="dictateBtn" aria-pressed="false" data-feature="F121"><svg aria-hidden="true" class="ico"><use href="#i-mic"/></svg><span>Dictate</span></button>
+            <button class="btn btn-primary needs-online" id="sendText">Send text</button>
+          </span>
+        </div>
+        <div class="dictate-status hidden" id="dictateStatus" role="status"><span class="level" aria-hidden="true"><i></i><i></i><i></i></span><span id="dictateMsg">Listening. Speech stays on this phone.</span></div>
+        <div class="log" id="keyLog" aria-live="polite" style="margin-top:12px"></div>
+      </div>
+      <div class="stack">
+        <div class="panel" data-feature="F82">
+          <h2 class="sec">Hold with the next key</h2>
+          <div class="chips" id="mods">
+            <button class="chip" aria-pressed="false" data-mod="Ctrl">Ctrl</button>
+            <button class="chip" aria-pressed="false" data-mod="Alt">Alt</button>
+            <button class="chip" aria-pressed="false" data-mod="Shift">Shift</button>
+            <button class="chip" aria-pressed="false" data-mod="Super">Super</button>
+          </div>
+          <p class="note" style="margin-top:8px">Modifiers reset after each send. Ctrl, then the letter c, sends Ctrl+C.</p>
+        </div>
+        <div class="panel" data-feature="F83">
+          <h2 class="sec">Keys</h2>
+          <div class="keys" id="keys"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- deck -->
+  <div class="ctab hidden" id="c-deck">
+    <div class="grid cols-main">
+      <div>
+        <div class="deck-run hidden" id="deckRun" role="status" data-feature="F117">
+          <span id="deckRunMsg">Running…</span>
+          <button class="btn btn-sm" id="deckStop"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-stop"/></svg>Stop</button>
+        </div>
+        <div class="deck" id="deckGrid" data-feature="F117"></div>
+        <p class="note" style="margin-top:12px">Hold a macro to edit it, or use its menu.</p>
+      </div>
+      <div class="stack">
+        <div class="panel" data-feature="F118">
+          <h2 class="sec">Make a macro</h2>
+          <p class="note">Keys, text, laptop commands, media and pauses, in order.</p>
+          <button class="btn btn-ink" style="margin-top:12px" id="deckAdd"><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg>Add macro</button>
+        </div>
+        <div class="panel" data-feature="F120">
+          <h2 class="sec">Outside the app</h2>
+          <p class="note">The first three macros also show as Quick Settings tiles (Deck 1 to 3), in the home-screen deck widget, and as app shortcuts when you hold the Tandem icon.</p>
+          <button class="btn btn-sm" style="margin-top:12px" data-go="system">See phone surfaces</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- media -->
+  <div class="ctab hidden" id="c-media">
+    <div class="panel live-only" data-feature="F84 F85 F86 F87 F88">
+      <div class="chips" role="group" aria-label="Laptop players" style="margin-bottom:24px" id="players"></div>
+      <div class="player">
+        <div class="art" aria-hidden="true"><svg aria-hidden="true" class="ico"><use href="#i-music"/></svg></div>
+        <div class="stack">
+          <div>
+            <div class="note" id="mSource">Firefox · playing on laptop</div>
+            <div class="track-title np-title">Glasswork</div>
+            <div class="np-artist" style="color:var(--ink-2)">Odessa Lane</div>
+          </div>
+          <div>
+            <input type="range" id="seek" name="seek" min="0" max="252" value="73" aria-label="Position">
+            <div class="times"><span id="tNow">1:13</span><span id="tDur">4:12</span></div>
+          </div>
+          <div class="transport">
+            <button class="iconbtn" aria-label="Previous" data-skip="-1"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-prev"/></svg></button>
+            <button class="playbtn np-toggle" aria-pressed="true" aria-label="Pause"><svg aria-hidden="true" class="ico"><use href="#i-pause"/></svg></button>
+            <button class="iconbtn" aria-label="Next" data-skip="1"><svg aria-hidden="true" class="ico ico-lg"><use href="#i-next"/></svg></button>
+          </div>
+          <div class="volrow">
+            <svg aria-hidden="true" class="ico"><use href="#i-vol"/></svg>
+            <input type="range" id="pvol" name="pvol" min="0" max="100" value="62" aria-label="Player volume">
+            <span class="mono" style="font-size:12px;width:3ch" id="pvolVal">62</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel empty" id="mediaEmpty" data-feature="F90" style="margin-top:16px">
+      <svg aria-hidden="true" class="ico"><use href="#i-music"/></svg>
+      <strong>Nothing playing</strong>
+      Start a player on the laptop (a browser video, VLC, Elisa) and it shows here within a second or two.
+    </div>
+  </div>
+
+  <!-- presenter -->
+  <div class="ctab hidden" id="c-presenter">
+    <div class="grid cols-main">
+      <div class="stack">
+        <div class="slide-screen" id="slideScreen" aria-label="Laptop screen preview">
+          <div style="text-align:center">
+            <div class="lbl2" id="slideState">Slideshow not started</div>
+            <div class="num" id="slideNum">Slide 1</div>
+          </div>
+          <div class="laser" id="laser"></div>
+        </div>
+        <div class="aimpad" id="aimpad" data-feature="F94" tabindex="0">
+          <div><strong>Hold for pointer</strong><br>Hold, then turn the phone to aim. Without a rotation sensor, hold and drag.</div>
+        </div>
+        <div class="slidebtns" data-feature="F92 F95">
+          <button class="btn" id="slidePrev"><svg aria-hidden="true" class="ico"><use href="#i-prev"/></svg>Back</button>
+          <button class="btn btn-ink" id="slideNext">Next<svg aria-hidden="true" class="ico"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="panel" data-feature="F91">
+          <h2 class="sec">Slideshow</h2>
+          <div class="btnrow">
+            <button class="btn btn-primary needs-online" id="showStart">Start slideshow</button>
+            <button class="btn needs-online" id="showEnd">End slideshow</button>
+          </div>
+          <p class="note" style="margin-top:8px">Start sends F5, End sends Esc. Back and Next send Page Up and Page Down.</p>
+        </div>
+        <div class="panel" data-feature="F96">
+          <h2 class="sec">Timer</h2>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span class="timer" id="timer">00:00</span>
+            <button class="btn btn-sm" id="timerReset"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-restart"/></svg>Reset timer</button>
+          </div>
+        </div>
+        <div class="panel" data-feature="F93">
+          <div class="row" style="padding:0;min-height:0">
+            <span class="glyph"><svg aria-hidden="true" class="ico"><use href="#i-vol"/></svg></span>
+            <div class="grow"><div class="t">Volume keys also change slides</div><div class="d">Volume down is next, volume up is previous, while this screen is open. In this mockup: arrow keys.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- commands -->
+  <div class="ctab hidden" id="c-commands">
+    <div class="grid cols-main">
+      <div class="panel panel-flush" data-feature="F97 F98 F99 F101">
+        <div style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h2 class="sec" style="margin:0">Commands on the laptop</h2>
+          <button class="iconbtn" id="cmdRefresh" aria-label="Refresh commands"><svg aria-hidden="true" class="ico"><use href="#i-refresh"/></svg></button>
+        </div>
+        <div class="pins live-only" id="pinCards" data-feature="F112"></div>
+        <ul class="list live-only" id="cmdList"></ul>
+        <div class="empty off-only"><svg aria-hidden="true" class="ico"><use href="#i-terminal"/></svg><strong>No commands</strong>Connect to your laptop and add some there.</div>
+      </div>
+      <div class="stack">
+        <div class="panel" data-feature="F102">
+          <h2 class="sec">Output <span class="tag" id="cmdState" data-feature="F111" aria-live="polite">Last command</span></h2>
+          <pre translate="no" class="out" id="cmdOut">Run a command to see what the laptop sends back.</pre>
+          <p class="note hidden" id="cmdCut" style="margin-top:8px">Output was cut off.</p>
+          <p class="note" style="margin-top:8px">Shown when the desktop sends output. Many commands send none.</p>
+        </div>
+        <div class="panel" data-feature="F100">
+          <p class="note">Commands are set up on the laptop, in KDE Connect settings.</p>
+          <button class="btn needs-online" style="margin-top:12px" data-toast="Opened the command dialog on studio-thinkpad"><svg aria-hidden="true" class="ico"><use href="#i-ext"/></svg>Add commands on laptop</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- system volume -->
+  <div class="ctab hidden" id="c-volume">
+    <div class="panel live-only" data-feature="F103">
+      <h2 class="sec">Laptop sound outputs</h2>
+      <div id="sinks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RULES ===================== -->
+<section class="screen" id="s-rules" aria-labelledby="h-rules">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-rules">Rules</h1>
+      <p>When something happens, do something on your laptop.</p>
+    </div>
+    <button class="btn btn-primary" id="ruleAdd" data-feature="F125"><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg>Add rule</button>
+  </div>
+  <div class="grid cols-main">
+    <div class="stack">
+      <div class="panel panel-flush" data-feature="F124">
+        <ul class="list" id="ruleList"></ul>
+      </div>
+      <div class="panel" data-feature="F124">
+        <h2 class="sec">Start from a template</h2>
+        <div class="chips" id="ruleTemplates"></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel" id="policy" data-feature="F115 F116">
+        <h2 class="sec">Battery and data</h2>
+        <div class="row" style="padding-top:0">
+          <div class="grow"><div class="t">Pause sync when needed</div><div class="d">Pauses notifications and automatic clipboard sync. Things you start yourself still go through.</div></div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Pause sync when needed" data-toggle="policy"></button>
+        </div>
+        <div id="policyBody">
+          <div class="row" style="display:block">
+            <div style="display:flex;justify-content:space-between"><label class="t" for="policyLevel">Pause below this battery level</label><span class="mono" id="policyLevelVal">15%</span></div>
+            <input type="range" id="policyLevel" name="policyLevel" min="0" max="50" step="5" value="15" aria-describedby="policyLevelVal">
+          </div>
+          <div class="row">
+            <div class="grow"><div class="t">In Battery Saver</div><div class="d">Pause while Battery Saver is on</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Pause in Battery Saver" data-policy="saver"></button>
+          </div>
+          <div class="row">
+            <div class="grow"><div class="t">On metered networks</div><div class="d">Pause on mobile data and other metered connections</div></div>
+            <button class="switch" role="switch" aria-checked="false" aria-label="Pause on metered networks" data-policy="metered"></button>
+          </div>
+          <div class="seg" role="group" aria-label="Preview phone state" style="margin-top:12px">
+            <button aria-pressed="true" data-phone="normal">Phone 64%</button>
+            <button aria-pressed="false" data-phone="low">Phone 12%</button>
+            <button aria-pressed="false" data-phone="metered">On mobile data</button>
+          </div>
+          <div class="policy-line" style="margin-top:12px" id="policyLine2" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEVICES ===================== -->
+<section class="screen" id="s-devices" aria-labelledby="h-devices">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-devices">Devices</h1>
+      <p>Pair computers on the same Wi‑Fi. Works with KDE Connect on Linux, Windows and macOS.</p>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="refreshDevices" data-feature="F04"><svg aria-hidden="true" class="ico"><use href="#i-refresh"/></svg>Refresh</button>
+      <button class="btn" data-go="rules">Rules</button>
+      <button class="btn" data-go="setup">Setup</button>
+    </div>
+  </div>
+
+  <div class="banner found-only" id="incoming" data-feature="F08" style="background:var(--accent-soft)">
+    <svg aria-hidden="true" class="ico" style="color:var(--accent)"><use href="#i-devices"/></svg>
+    <div style="flex:1">
+      <strong>lab-desktop wants to pair</strong><br>Check that the code matches the one on that computer.
+      <div class="actions"><button class="btn btn-sm btn-ink" data-pair="lab" data-incoming="1">Review request</button></div>
+    </div>
+  </div>
+
+  <div class="devgrid">
+    <div class="stack">
+      <div class="panel panel-flush" data-feature="F01 F02 F03">
+        <div style="padding:16px 16px 0;display:flex;justify-content:space-between;align-items:center">
+          <h2 class="sec" style="margin:0">Paired</h2>
+        </div>
+        <ul class="list" id="pairedList"></ul>
+        <div style="padding:16px 16px 0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)">
+          <h2 class="sec" style="margin:0">Nearby</h2>
+          <span class="note" id="scanNote">Looking on this Wi‑Fi</span>
+        </div>
+        <ul class="list found-only" id="nearbyList"></ul>
+        <div class="empty empty-only" data-feature="F12">
+          <svg aria-hidden="true" class="ico"><use href="#i-wifi"/></svg>
+          <strong>No nearby devices to pair</strong>
+          Make sure this phone and your computer are on the same Wi‑Fi network, and that KDE Connect is running there.
+        </div>
+      </div>
+      <div class="panel" data-feature="F11">
+        <h2 class="sec">Works on</h2>
+        <div class="chips">
+          <span class="chip"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-linux"/></svg>Linux</span>
+          <span class="chip"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-windows"/></svg>Windows</span>
+          <span class="chip"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-apple"/></svg>macOS</span>
+        </div>
+      </div>
+      <div class="panel" data-feature="F16">
+        <div class="row" style="padding:0;min-height:0">
+          <span class="glyph"><svg aria-hidden="true" class="ico"><use href="#i-restart"/></svg></span>
+          <div class="grow"><div class="t">Runs in the background</div><div class="d">Keeps the link open with a quiet notification, and starts again after the phone restarts.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel" id="devDetail" aria-live="polite"></div>
+
+      <div class="panel" id="reach" data-feature="F131 F132">
+        <h2 class="sec">Reach your laptop away from home</h2>
+        <div class="vpn-state" id="vpnState" aria-live="polite"><span class="dot"></span><span id="vpnMsg">No VPN is on. Tandem tries these addresses only when you tap Reconnect.</span></div>
+        <p class="note" style="margin-top:8px">Add the laptop's VPN address, such as its Tailscale or WireGuard IP. Names are not used. The laptop must still show the certificate you paired it with.</p>
+        <ul class="list addr-list" id="addrList"></ul>
+        <form class="field" id="addrForm" novalidate style="margin-top:12px">
+          <label class="sr-only" for="addrInput">VPN address</label>
+          <input id="addrInput" name="addrInput" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="100.64.1.2…" aria-describedby="addrErr">
+          <button class="btn" type="submit"><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg>Add address</button>
+        </form>
+        <div class="field-err" id="addrErr" aria-live="polite"></div>
+        <div class="btnrow">
+          <button class="btn btn-ink" id="reconnect"><svg aria-hidden="true" class="ico"><use href="#i-refresh"/></svg>Reconnect remote</button>
+          <button class="btn btn-ghost" id="vpnToggle" aria-pressed="false">Preview: VPN on</button>
+        </div>
+      </div>
+
+      <div class="panel panel-flush" id="activity" data-feature="F113 F114">
+        <div style="padding:16px 16px 0">
+          <h2 class="sec" style="margin-top:0">Activity log</h2>
+          <div class="row" style="padding-top:0">
+            <div class="grow"><div class="t">Keep an activity log</div><div class="d">Packet types and times only, never contents. Kept for 30 days on this phone.</div></div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Keep an activity log" data-toggle="activity"></button>
+          </div>
+          <div class="chips" role="group" aria-label="Filter activity" id="actFilters" style="margin:4px 0 12px"></div>
+        </div>
+        <ul class="list" id="actList"></ul>
+        <div style="padding:0 16px 16px"><button class="btn btn-sm btn-ghost btn-danger" id="actClear">Clear log for this laptop</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SETUP (onboarding) ===================== -->
+<section class="screen" id="s-setup" aria-labelledby="h-setup">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-setup">Before you start</h1>
+      <p>Three permissions keep the link working. Each can be changed later in Android settings.</p>
+    </div>
+  </div>
+  <div class="panel" style="max-width:640px">
+    <div class="steps">
+      <div class="step" data-feature="F17"><div><h3>Notifications</h3><p class="note">Pairing requests and the connection status use notifications. Android 13 and newer asks first.</p><button class="btn btn-sm btn-ink" style="margin-top:8px" data-step>Allow notifications</button></div></div>
+      <div class="step" data-feature="F18"><div><h3>Battery optimization</h3><p class="note">Some phone makers stop background apps. Turning optimization off for Tandem keeps the laptop connected.</p><button class="btn btn-sm" style="margin-top:8px" data-step>Open battery settings</button></div></div>
+      <div class="step" data-feature="F19"><div><h3>Local network</h3><p class="note">Discovery uses the local network. Android 17 and newer asks for local network access.</p><button class="btn btn-sm" style="margin-top:8px" data-step>Allow local network</button></div></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:24px" data-go="devices">Continue to devices</button>
+  </div>
+</section>
+
+<!-- ===================== PHONE SURFACES ===================== -->
+<section class="screen" id="s-system" aria-labelledby="h-system">
+  <div class="screen-head">
+    <div>
+      <h1 id="h-system">Phone surfaces</h1>
+      <p>What Tandem puts in Android's quick settings, lock screen and notification shade.</p>
+    </div>
+    <button class="btn btn-primary" id="simulateFind" data-feature="F35 F36"><svg aria-hidden="true" class="ico"><use href="#i-ring"/></svg>Laptop rings this phone</button>
+  </div>
+  <div class="grid cols-2">
+    <div class="shade">
+      <div class="qs">
+        <button class="qs-tile" id="qsClip" data-feature="F55"><svg aria-hidden="true" class="ico"><use href="#i-clip"/></svg><span>Send clipboard<small>Tandem</small></span></button>
+        <button class="qs-tile off" data-toast="Wi-Fi is an Android tile, shown for context" aria-label="Wi-Fi (Android tile)"><svg aria-hidden="true" class="ico"><use href="#i-wifi"/></svg><span>Wi‑Fi<small>Home-5G</small></span></button>
+        <button class="qs-tile" data-deck-tile="0" data-feature="F120"><svg aria-hidden="true" class="ico"><use href="#i-grid"/></svg><span>Deck 1<small id="qsDeck0">Copy</small></span></button>
+        <button class="qs-tile" data-deck-tile="1"><svg aria-hidden="true" class="ico"><use href="#i-grid"/></svg><span>Deck 2<small id="qsDeck1">Paste</small></span></button>
+        <button class="qs-tile" data-deck-tile="2"><svg aria-hidden="true" class="ico"><use href="#i-grid"/></svg><span>Deck 3<small id="qsDeck2">Lock screen</small></span></button>
+      </div>
+      <div class="mcard" data-feature="F89">
+        <div class="muted" style="font-size:12px">studio-thinkpad · Firefox</div>
+        <div style="font-weight:600;margin-top:4px" class="np-title">Glasswork</div>
+        <div class="muted np-artist" style="font-size:14px">Odessa Lane</div>
+        <input type="range" id="seek2" name="seek2" min="0" max="252" value="73" aria-label="Position (media card)" style="margin-top:8px">
+        <div class="transport">
+          <button class="iconbtn" aria-label="Previous" data-skip="-1"><svg aria-hidden="true" class="ico"><use href="#i-prev"/></svg></button>
+          <button class="iconbtn np-toggle" aria-label="Pause"><svg aria-hidden="true" class="ico"><use href="#i-pause"/></svg></button>
+          <button class="iconbtn" aria-label="Next" data-skip="1"><svg aria-hidden="true" class="ico"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="stack">
+    <div class="home-screen" data-feature="F120 F122">
+      <div class="widget" id="statusWidget" data-feature="F122">
+        <div class="w-head"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-laptop"/></svg>studio-thinkpad</div>
+        <div class="w-big">76%<span class="w-sub">, charging</span></div>
+        <div class="w-row"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-unlock"/></svg><span id="wLock">Unlocked</span></div>
+        <div class="w-row"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-music"/></svg><span class="np-title">Glasswork</span></div>
+      </div>
+      <div class="widget">
+        <div class="w-head"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-grid"/></svg>Macro deck</div>
+        <div class="w-deck" id="widgetDeck"></div>
+      </div>
+      <div class="widget shortcuts" data-feature="F120">
+        <div class="w-head">Hold the Tandem icon</div>
+        <div id="shortcutList"></div>
+      </div>
+    </div>
+    <div class="shade" id="shadeList">
+      <div class="notif" data-feature="F09" id="nPair">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-devices"/></svg>Tandem · Pairing requests · now</div>
+        <div class="t">Pairing request from lab-desktop</div>
+        <div class="b">Code <span class="mono">K7Q2 M9XD</span>. Check that it matches the other device.</div>
+        <div class="na"><button data-notif-act="Paired with lab-desktop" data-remove="nPair">Accept</button><button data-notif-act="Request from lab-desktop rejected" data-remove="nPair">Reject</button></div>
+      </div>
+      <div class="notif" data-feature="F106" id="nOtp">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-key"/></svg>Tandem · One-time codes · now</div>
+        <div class="t">Code sent to studio-thinkpad</div>
+        <div class="b">Tap Undo to clear the laptop clipboard</div>
+        <div class="na"><button data-notif-act="Laptop clipboard cleared" data-remove="nOtp">Undo</button></div>
+      </div>
+      <div class="notif" data-feature="F128" id="nPic">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-image"/></svg>Tandem · New pictures · 1 min</div>
+        <div class="t">New screenshot</div>
+        <div class="b">Screenshot_0412.png · 1.2 MB</div>
+        <div class="na"><button data-notif-act="Sending Screenshot_0412.png to studio-thinkpad" data-remove="nPic">Send to laptop</button></div>
+      </div>
+      <div class="notif" data-feature="F123">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-bolt"/></svg>Tandem · Laptop battery alert · 14 min</div>
+        <div class="t">studio-thinkpad is at 19%</div>
+        <div class="b">Plug it in. You will not be told again until it charges.</div>
+      </div>
+      <div class="notif" data-feature="F29">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-ping"/></svg>Tandem · 2 min</div>
+        <div class="t">Ping from studio-thinkpad</div>
+      </div>
+      <div class="notif" data-feature="F43">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-down"/></svg>Tandem · 09:12</div>
+        <div class="t">Received invoice-march.pdf</div>
+        <div class="b">412 KB · saved in Downloads/Tandem</div>
+        <div class="na"><button data-notif-act="Opening invoice-march.pdf">Open</button></div>
+      </div>
+      <div class="notif" data-feature="F44">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-link"/></svg>Tandem · 08:55</div>
+        <div class="t">Link from studio-thinkpad</div>
+        <div class="b">kde.org/announcements</div>
+        <div class="na"><button data-notif-act="Opening the link in the browser">Open</button></div>
+      </div>
+      <div class="notif">
+        <div class="h"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-devices"/></svg>Tandem · silent</div>
+        <div class="t">Connected to studio-thinkpad</div>
+        <div class="b">Keeps the link open in the background</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+      <div class="mockbar" role="group" aria-label="Mockup controls">
+        <strong>Mockup only:</strong>
+        <button class="btn btn-sm" id="themeBtn"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-moon"/></svg>Toggle theme</button>
+        <button class="btn btn-sm" id="emptyBtn" aria-pressed="false">Show empty discovery</button>
+        <button class="btn btn-sm" id="offlineBtn" aria-pressed="false">Show laptop offline</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- bottom nav (phone) -->
+<nav class="bottomnav" aria-label="Main">
+  <button class="navbtn" data-go="laptop" aria-current="page"><span class="pip"><svg aria-hidden="true" class="ico"><use href="#i-laptop"/></svg></span>Laptop</button>
+  <button class="navbtn" data-go="send"><span class="pip"><svg aria-hidden="true" class="ico"><use href="#i-send"/></svg></span>Send</button>
+  <button class="navbtn" data-go="mirror"><span class="pip"><svg aria-hidden="true" class="ico"><use href="#i-mirror"/></svg></span>Mirror</button>
+  <button class="navbtn" data-go="control"><span class="pip"><svg aria-hidden="true" class="ico"><use href="#i-control"/></svg></span>Control</button>
+  <button class="navbtn" data-go="devices"><span class="pip"><svg aria-hidden="true" class="ico"><use href="#i-devices"/></svg></span>Devices</button>
+</nav>
+
+<!-- Share target sheet ("Send with Tandem") -->
+<div class="scrim" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="sheet">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="shareTitle">Send with Tandem</h2>
+    <p class="note" id="shareWhat">From Photos: 3 files · 8.2 MB</p>
+    <div class="seg seg-wide" role="tablist" aria-label="What is shared" style="margin:16px 0">
+      <button role="tab" aria-selected="true" data-share="files">3 files</button>
+      <button role="tab" aria-selected="false" data-share="text" data-feature="F41">Text</button>
+      <button role="tab" aria-selected="false" data-share="link">Link</button>
+    </div>
+    <div data-feature="F39">
+      <div class="note" style="margin-bottom:8px">Direct share, in Android's share sheet</div>
+      <div class="chips">
+        <button class="chip" data-share-to="studio-thinkpad"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-laptop"/></svg>studio-thinkpad</button>
+        <button class="chip" data-share-to="office-desktop" disabled aria-disabled="true" style="opacity:.45"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-desktop"/></svg>office-desktop</button>
+      </div>
+    </div>
+    <h3 style="margin:24px 0 8px;font-size:14px" data-feature="F38">Choose a device</h3>
+    <ul class="list" style="border:1px solid var(--line);border-radius:10px;overflow:hidden">
+      <li><button class="item" data-share-to="studio-thinkpad"><span class="glyph"><svg aria-hidden="true" class="ico"><use href="#i-laptop"/></svg></span><span class="grow"><span class="t" style="display:block">studio-thinkpad</span><span class="d" style="display:block">Online</span></span><span class="tag tag-ok">Online</span></button></li>
+      <li><button class="item" disabled style="opacity:.45;cursor:not-allowed"><span class="glyph"><svg aria-hidden="true" class="ico"><use href="#i-desktop"/></svg></span><span class="grow"><span class="t" style="display:block">office-desktop</span><span class="d" style="display:block">Offline · cannot be picked</span></span><span class="tag">Offline</span></button></li>
+    </ul>
+    <div class="foot"><button class="btn" data-close>Cancel</button></div>
+  </div>
+</div>
+
+<!-- Pairing sheet -->
+<div class="scrim" id="pairSheet" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+  <div class="sheet" data-feature="F05 F06 F07">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="pairTitle">Pair with mac-mini</h2>
+    <p class="note" id="pairMsg">Waiting for the other device. Its code should show:</p>
+    <div class="code" id="pairCode">7KQ2 M9XD</div>
+    <div class="label lbl" style="margin-top:8px">Certificate SHA-256</div>
+    <div class="fp" id="pairFp" translate="no"></div>
+    <p class="note" style="margin-top:8px">Connection: TLS 1.2, Wi‑Fi</p>
+    <div class="foot" id="pairFoot"></div>
+  </div>
+</div>
+
+<!-- Per-app notification rule -->
+<div class="scrim" id="appSheet" role="dialog" aria-modal="true" aria-labelledby="appSheetTitle">
+  <div class="sheet" data-feature="F108">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="appSheetTitle">Signal</h2>
+    <p class="note">What reaches the laptop, and when.</p>
+    <h3 class="sheet-h">Content</h3>
+    <div class="seg seg-wide" role="radiogroup" aria-label="Content" id="appContent">
+      <button role="radio" aria-checked="true" data-v="Sync">Full</button>
+      <button role="radio" aria-checked="false" data-v="Preview only">App and title</button>
+      <button role="radio" aria-checked="false" data-v="Hidden">Hidden</button>
+    </div>
+    <h3 class="sheet-h">When</h3>
+    <div class="seg seg-wide" role="radiogroup" aria-label="When" id="appWhen">
+      <button role="radio" aria-checked="true" data-v="Default">Default</button>
+      <button role="radio" aria-checked="false" data-v="Always">Always</button>
+      <button role="radio" aria-checked="false" data-v="Only when locked">Only when locked</button>
+    </div>
+    <p class="note" style="margin-top:12px">Default follows “Only when screen is off” and quiet hours. Always ignores both.</p>
+    <div class="foot"><button class="btn btn-primary" id="appSave">Done</button></div>
+  </div>
+</div>
+
+<!-- OTP apps -->
+<div class="scrim" id="otpApps" role="dialog" aria-modal="true" aria-labelledby="otpAppsTitle">
+  <div class="sheet" data-feature="F105">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="otpAppsTitle">Apps to scan for codes</h2>
+    <p class="note">Only notifications from these apps are checked.</p>
+    <div id="otpAppList" style="margin-top:12px"></div>
+    <div class="foot"><button class="btn btn-primary" data-close>Done</button></div>
+  </div>
+</div>
+
+<!-- Macro editor -->
+<div class="scrim" id="macroSheet" role="dialog" aria-modal="true" aria-labelledby="macroTitle">
+  <div class="sheet sheet-tall" data-feature="F118 F119">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="macroTitle">New macro</h2>
+    <label class="lbl" for="macroName" style="margin-top:12px">Name</label>
+    <div class="field"><input id="macroName" name="macroName" autocomplete="off" placeholder="Open dev setup…"></div>
+    <h3 class="sheet-h">Start from a preset</h3>
+    <div class="chips" id="macroPresets"></div>
+    <h3 class="sheet-h">Steps</h3>
+    <ol class="steps-list" id="macroSteps"></ol>
+    <div class="field-err" id="macroErr" aria-live="polite"></div>
+    <div class="banner hidden" id="macroTextWarn" style="margin-top:8px"><svg aria-hidden="true" class="ico"><use href="#i-warn"/></svg><div>Typed text is saved on this phone as plain text. Do not put passwords in a macro.</div></div>
+    <h3 class="sheet-h">Add step</h3>
+    <div class="chips" id="macroAddStep">
+      <button class="chip" data-step-add="keys"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-keyboard"/></svg>Key</button>
+      <button class="chip" data-step-add="text"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-text"/></svg>Text</button>
+      <button class="chip" data-step-add="command"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-terminal"/></svg>Command</button>
+      <button class="chip" data-step-add="media"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-music"/></svg>Media</button>
+      <button class="chip" data-step-add="delay"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-clock"/></svg>Delay</button>
+    </div>
+    <div class="foot"><button class="btn btn-ghost btn-danger" id="macroDelete">Delete</button><span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="macroSave">Save</button></div>
+  </div>
+</div>
+
+<!-- Rule editor -->
+<div class="scrim" id="ruleSheet" role="dialog" aria-modal="true" aria-labelledby="ruleTitle">
+  <div class="sheet sheet-tall" data-feature="F125 F126">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="ruleTitle">New rule</h2>
+    <label class="lbl" for="ruleName" style="margin-top:12px">Name</label>
+    <div class="field"><input id="ruleName" name="ruleName" autocomplete="off" placeholder="Lock laptop when I leave…"></div>
+    <h3 class="sheet-h">When</h3>
+    <label class="sr-only" for="ruleWhen">Trigger</label>
+    <select id="ruleWhen" name="ruleWhen" class="select"></select>
+    <div class="field hidden" id="ruleSsidRow" style="margin-top:8px"><label class="sr-only" for="ruleSsid">Wi-Fi name</label><input id="ruleSsid" name="ruleSsid" autocomplete="off" spellcheck="false" placeholder="Wi-Fi name, such as Home-5G…"></div>
+    <div class="field hidden" id="ruleTimeRow" style="margin-top:8px"><label class="sr-only" for="ruleTime">Time</label><input autocomplete="off" type="time" id="ruleTime" name="ruleTime" value="22:00"></div>
+    <p class="note hidden" id="ruleNote" style="margin-top:8px"></p>
+    <h3 class="sheet-h">Only if</h3>
+    <div class="row" style="padding-top:0">
+      <div class="grow"><div class="t">A laptop is connected</div></div>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Only if a laptop is connected" id="ruleCondConn"></button>
+    </div>
+    <div class="row">
+      <div class="grow"><div class="t">Only between these times</div>
+        <div class="timerow"><label>Starts <input autocomplete="off" type="time" id="ruleFrom" name="ruleFrom" value="09:00"></label><label>Stops <input autocomplete="off" type="time" id="ruleTo" name="ruleTo" value="18:00"></label></div>
+      </div>
+      <button class="switch" role="switch" aria-checked="false" aria-label="Only between these times" id="ruleCondTime"></button>
+    </div>
+    <h3 class="sheet-h">Then</h3>
+    <ol class="steps-list" id="ruleActions"></ol>
+    <label class="sr-only" for="ruleActionAdd">Add an action</label>
+    <select id="ruleActionAdd" name="ruleActionAdd" class="select"></select>
+    <p class="note" style="margin-top:8px">Commands that could shut down or log out the laptop are never run by a rule.</p>
+    <div class="field-err" id="ruleErr" aria-live="polite"></div>
+    <div class="foot"><button class="btn btn-ghost btn-danger" id="ruleDelete">Remove</button><span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="ruleSave">Save</button></div>
+  </div>
+</div>
+
+<!-- Guest access -->
+<div class="scrim" id="guestSheet" role="dialog" aria-modal="true" aria-labelledby="guestTitle">
+  <div class="sheet" data-feature="F129 F130">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="guestTitle">Guest access</h2>
+    <p class="note" id="guestFor">For lab-desktop</p>
+    <h3 class="sheet-h">Pairing ends after</h3>
+    <div class="seg seg-wide" role="radiogroup" aria-label="Pairing ends after" id="guestEnds">
+      <button role="radio" aria-checked="false" data-v="none">No limit</button>
+      <button role="radio" aria-checked="true" data-v="1 hour">1 hour</button>
+      <button role="radio" aria-checked="false" data-v="1 day">1 day</button>
+      <button role="radio" aria-checked="false" data-v="1 week">1 week</button>
+    </div>
+    <h3 class="sheet-h">Limit what it can use</h3>
+    <div class="checks" id="guestScopes"></div>
+    <p class="note" style="margin-top:12px">Limits are kept on this phone only. The other device still lists this phone as paired until the pairing ends.</p>
+    <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="guestApply">Apply</button></div>
+  </div>
+</div>
+
+<!-- Confirm command -->
+<div class="scrim" id="confirmSheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="sheet" data-feature="F99">
+    <button class="grab" type="button" aria-label="Drag down or tap to close"></button>
+    <h2 id="confirmTitle">Run “Shut down”?</h2>
+    <p class="note" id="confirmBody">This runs on your laptop and may close apps or lose unsaved work.</p>
+    <pre translate="no" class="out" id="confirmCmd" style="margin-top:12px"></pre>
+    <div class="foot"><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="confirmRun">Run</button></div>
+  </div>
+</div>
+
+<!-- Find my phone full screen -->
+<div class="findscreen" id="findScreen" role="alertdialog" aria-modal="true" aria-labelledby="findTitle" data-feature="F35 F36 F37">
+  <div>
+    <div class="bell"><svg aria-hidden="true" class="ico"><use href="#i-ring"/></svg></div>
+    <h2 id="findTitle">studio-thinkpad is looking for this phone</h2>
+    <p style="color:#d6d1c5">Ringing at full volume, even on silent</p>
+    <div class="flags">
+      <span class="tag"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-vol"/></svg>Alarm volume 100%</span>
+      <span class="tag"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-vibrate"/></svg>Vibrating</span>
+      <span class="tag"><svg aria-hidden="true" class="ico ico-sm"><use href="#i-flash"/></svg>Flashlight blinking</span>
+    </div>
+    <p style="color:#b8b2a5;font-size:14px;margin-top:16px">Stops by itself in <span class="mono" id="findLeft">3:00</span>, or when the laptop rings again.</p>
+  </div>
+  <div style="width:100%;display:grid;justify-items:center;gap:16px">
+    <div class="swipe" id="swipe">
+      <span class="lab">Swipe to stop</span>
+      <button class="knob" id="knob" aria-label="Swipe right to stop ringing"><svg aria-hidden="true" class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <button class="btn" id="findStop" style="background:#f1eee6;color:#1b1a17;border-color:#f1eee6">Stop ringing</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>

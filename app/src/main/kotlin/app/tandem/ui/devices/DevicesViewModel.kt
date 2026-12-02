@@ -38,6 +38,7 @@ class DevicesViewModel
         private val settings: SettingsStore,
         private val peerState: PeerStateStore,
         private val clipboardSync: ClipboardSync,
+        private val guestDraft: app.tandem.ui.pairing.GuestTermsDraft,
     ) : ViewModel() {
         val devices: StateFlow<List<DeviceState>> = deviceManager.deviceStates
 
@@ -95,9 +96,15 @@ class DevicesViewModel
             viewModelScope.launch { messages.send(context.getString(R.string.devices_ringing)) }
         }
 
-        fun requestPairing(deviceId: String) = launchAction { deviceManager.requestPairing(deviceId) }
+        fun requestPairing(deviceId: String) =
+            launchAction {
+                deviceManager.requestPairing(
+                    deviceId,
+                    guestDraft.take(),
+                )
+            }
 
-        fun acceptPairing(deviceId: String) = launchAction { deviceManager.acceptPairing(deviceId) }
+        fun acceptPairing(deviceId: String) = launchAction { deviceManager.acceptPairing(deviceId, guestDraft.take()) }
 
         fun rejectPairing(deviceId: String) = launchAction { deviceManager.rejectPairing(deviceId) }
 

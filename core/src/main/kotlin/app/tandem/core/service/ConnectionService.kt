@@ -34,6 +34,8 @@ class ConnectionService : Service() {
 
     @Inject lateinit var nsdDiscovery: NsdDiscovery
 
+    @Inject lateinit var quickActions: QuickActions
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onCreate() {
@@ -48,6 +50,14 @@ class ConnectionService : Service() {
         startId: Int,
     ): Int {
         startForegroundSafely()
+        val actionId = intent?.getStringExtra(EXTRA_ACTION_ID)
+        if (actionId != null) {
+            val arg = intent.getStringExtra(EXTRA_ACTION_ARG)
+            scope.launch {
+                val ok = runCatching { quickActions.run(actionId, arg) }.getOrDefault(false)
+                if (!ok) Log.w(TAG, "quick action $actionId did not run")
+            }
+        }
         scope.launch {
             deviceManager.start()
             networkMonitor.start(scope) { deviceManager.announce() }
@@ -80,6 +90,35 @@ class ConnectionService : Service() {
         const val NOTIFICATION_ID = 1001
         const val CHANNEL_ID = "connection"
         private const val TAG = "Tandem"
+        private const val EXTRA_ACTION_ID = "app.tandem.extra.ACTION_ID"
+        private const val EXTRA_ACTION_ARG = "app.tandem.extra.ACTION_ARG"
+
+        /** The intent that makes the service run a quick action. Widgets start it as a foreground service. */
+        fun quickActionIntent(
+            context: Context,
+            id: String,
+            arg: String? = null,
+        ): Intent =
+            Intent(context, ConnectionService::class.java)
+                .putExtra(EXTRA_ACTION_ID, id)
+                .putExtra(EXTRA_ACTION_ARG, arg)
+
+        /**
+         * Starts the service, if it is not running, and runs the quick action [id] in it. Call this
+         * from a tile click, a widget click or a shortcut: those starts are allowed in the background.
+         */
+        fun runQuickAction(
+            context: Context,
+            id: String,
+            arg: String? = null,
+        ) {
+            val intent = quickActionIntent(context, id, arg)
+            try {
+                ContextCompat.startForegroundService(context, intent)
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "quick action $id not started from the background", e)
+            }
+        }
 
         fun start(context: Context) {
             try {

@@ -3,8 +3,12 @@ package app.tandem.core.di
 
 import android.content.Context
 import androidx.room.Room
-import app.tandem.core.data.NotifAppRuleDao
+import app.tandem.core.data.ActivityDao
 import app.tandem.core.data.ClipDao
+import app.tandem.core.data.MacroDao
+import app.tandem.core.data.NotifAppRuleDao
+import app.tandem.core.data.RuleDao
+import app.tandem.core.data.SentMediaDao
 import app.tandem.core.data.TandemDatabase
 import app.tandem.core.data.TrustedDeviceDao
 import app.tandem.core.transfer.RoomTransferStore
@@ -27,7 +31,12 @@ object CoreModule {
         @ApplicationContext context: Context,
     ): TandemDatabase =
         Room.databaseBuilder(context, TandemDatabase::class.java, "tandem.db")
-            .addMigrations(TandemDatabase.MIGRATION_1_2, TandemDatabase.MIGRATION_2_3, TandemDatabase.MIGRATION_3_4)
+            .addMigrations(
+                TandemDatabase.MIGRATION_1_2,
+                TandemDatabase.MIGRATION_2_3,
+                TandemDatabase.MIGRATION_3_4,
+                TandemDatabase.MIGRATION_4_5,
+            )
             .build()
 
     @Provides
@@ -41,6 +50,18 @@ object CoreModule {
 
     @Provides
     fun provideNotifAppRuleDao(database: TandemDatabase): NotifAppRuleDao = database.notifAppRules()
+
+    @Provides
+    fun provideMacroDao(database: TandemDatabase): MacroDao = database.macros()
+
+    @Provides
+    fun provideRuleDao(database: TandemDatabase): RuleDao = database.rules()
+
+    @Provides
+    fun provideActivityDao(database: TandemDatabase): ActivityDao = database.activity()
+
+    @Provides
+    fun provideSentMediaDao(database: TandemDatabase): SentMediaDao = database.sentMedia()
 
     @Provides
     @Singleton

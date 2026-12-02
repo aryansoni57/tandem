@@ -19,17 +19,59 @@ class NotificationBridge(
     private val endpoint: PayloadEndpoint,
     private val policy: NotificationPolicy,
     private val mapper: NotificationMapper,
+    private val now: () -> Long = System::currentTimeMillis,
     private val connectedDevices: () -> List<String>,
 ) {
+    private val bundler = BurstBundler()
+
     // The icon hash last sent per device and notification key. The icon goes again only when it changes.
     private val sentIcons = ConcurrentHashMap<String, String>()
 
     suspend fun onPosted(snapshot: NotificationSnapshot) {
         policy.seen(snapshot)
         if (!policy.showOnLaptop()) return
-        if (policy.screenOffOnly() && policy.isScreenOn()) return
+        val allowed =
+            DeliveryRules.allows(
+                delivery = policy.deliveryFor(snapshot.packageName),
+                screenOffOnly = policy.screenOffOnly(),
+                screenOn = policy.isScreenOn(),
+                phoneInUse = policy.isPhoneInUse(),
+                quietNow = policy.quietNow(),
+            )
+        if (!allowed) return
         val body = mapper.map(snapshot, policy.ruleFor(snapshot.packageName)) ?: return
+        if (policy.bundleBursts()) {
+            val held = bundler.onPost(snapshot.packageName, now())
+            if (held > 0) {
+                sendSummary(snapshot, held)
+                return
+            }
+        }
         for (deviceId in connectedDevices()) send(deviceId, body, snapshot.iconPng)
+    }
+
+    /** One notification per app that stands in for the held-back ones. The same id replaces the last summary. */
+    private suspend fun sendSummary(
+        snapshot: NotificationSnapshot,
+        held: Int,
+    ) {
+        val summary =
+            NotificationBody(
+                id = "tandem-bundle:${snapshot.packageName}",
+                appName = snapshot.appName,
+                title = "$held more from ${snapshot.appName}",
+                text = snapshot.title,
+                ticker = "$held more from ${snapshot.appName}",
+                isClearable = true,
+                time = snapshot.timeMs,
+                silent = true,
+                requestReplyId = null,
+                actions = emptyList(),
+                payloadHash = null,
+                groupName = null,
+                conversation = false,
+            )
+        for (deviceId in connectedDevices()) peers.sendPacket(deviceId, summary.toPacket())
     }
 
     suspend fun onRemoved(key: String) {

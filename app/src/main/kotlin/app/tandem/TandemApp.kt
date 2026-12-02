@@ -27,6 +27,16 @@ class TandemApp : Application() {
 
     @Inject lateinit var mprisState: app.tandem.plugins.mpris.MprisState
 
+    @Inject lateinit var laptopAlerts: app.tandem.plugins.status.LaptopBatteryAlerts
+
+    @Inject lateinit var widgetRefresher: app.tandem.widget.WidgetRefresher
+
+    @Inject lateinit var automation: app.tandem.plugins.automation.Automation
+
+    @Inject lateinit var autoSend: app.tandem.autosend.AutoSendWatcher
+
+    @Inject lateinit var remoteReach: app.tandem.core.reach.RemoteReach
+
     override fun onCreate() {
         super.onCreate()
         IncomingPairNotification.ensureChannel(this)
@@ -34,6 +44,11 @@ class TandemApp : Application() {
             if (LaunchPolicy.shouldStartConnectionService(trust.hasAny())) ConnectionService.start(this@TandemApp)
         }
         shareShortcuts.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        laptopAlerts.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        widgetRefresher.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        automation.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        autoSend.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        remoteReach.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
         // The laptop's media shows on the lock screen while a player is open.
         CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
             mprisState.nowPlaying.map { it != null }.distinctUntilChanged().collect { active ->

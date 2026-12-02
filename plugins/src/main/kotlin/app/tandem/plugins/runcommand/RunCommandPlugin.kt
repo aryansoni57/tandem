@@ -9,14 +9,19 @@ import app.tandem.protocol.NetworkPacket
 import app.tandem.protocol.PacketTypes
 import app.tandem.protocol.body.DesktopCommand
 import app.tandem.protocol.body.RunCommandList
+import app.tandem.protocol.body.RunCommandOutput
 import app.tandem.protocol.body.RunCommandRequest
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -32,6 +37,19 @@ class RunCommandState
 
         val commands: StateFlow<List<DesktopCommand>> = commandFlow.asStateFlow()
         val canAdd: StateFlow<Boolean> = canAddFlow.asStateFlow()
+
+        private val outputFlow =
+            MutableSharedFlow<DeviceOutput>(extraBufferCapacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+        /** Output of commands run on the desktop. Not replayed: a collector sees only what arrives while it listens. */
+        val output: SharedFlow<DeviceOutput> = outputFlow.asSharedFlow()
+
+        fun onOutput(
+            deviceId: String,
+            output: RunCommandOutput,
+        ) {
+            outputFlow.tryEmit(DeviceOutput(deviceId, output))
+        }
 
         /** The device the list came from, or null before any list arrived. */
         var device: String? = null
@@ -60,6 +78,9 @@ class RunCommandState
         }
     }
 
+/** One output packet and the device it came from. */
+data class DeviceOutput(val deviceId: String, val output: RunCommandOutput)
+
 /** Asks for the command list when the link opens and keeps [RunCommandState] current. */
 class RunCommandPlugin(
     private val context: PluginContext,
@@ -70,8 +91,14 @@ class RunCommandPlugin(
     }
 
     override suspend fun onPacket(packet: NetworkPacket): Boolean {
-        if (packet.type != PacketTypes.RUNCOMMAND) return false
-        state.update(context.deviceId, RunCommandList.parse(packet.body))
+        when (packet.type) {
+            PacketTypes.RUNCOMMAND -> state.update(context.deviceId, RunCommandList.parse(packet.body))
+            PacketTypes.RUNCOMMAND_OUTPUT -> {
+                val output = RunCommandOutput.parse(packet.body) ?: return false
+                state.onOutput(context.deviceId, output)
+            }
+            else -> return false
+        }
         return true
     }
 
@@ -101,7 +128,7 @@ object RunCommandDescriptor {
     fun create(state: RunCommandState): PluginDescriptor =
         PluginDescriptor(
             id = "runcommand",
-            incoming = setOf(PacketTypes.RUNCOMMAND),
+            incoming = setOf(PacketTypes.RUNCOMMAND, PacketTypes.RUNCOMMAND_OUTPUT),
             outgoing = setOf(PacketTypes.RUNCOMMAND_REQUEST),
             requiredPermissions = emptyList(),
             factory = { RunCommandPlugin(it, state) },

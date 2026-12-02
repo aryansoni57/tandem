@@ -39,13 +39,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -53,12 +53,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import app.tandem.R
 import app.tandem.core.device.BatteryState
 import app.tandem.core.device.DeviceState
-import app.tandem.designsystem.component.accessibleName
 import app.tandem.designsystem.component.BatteryBars
 import app.tandem.designsystem.component.LeadingTile
 import app.tandem.designsystem.component.SectionHeader
 import app.tandem.designsystem.component.TandemListRow
 import app.tandem.designsystem.component.TandemTag
+import app.tandem.designsystem.component.accessibleName
 import app.tandem.designsystem.icon.TandemIcons
 import app.tandem.protocol.DeviceType
 import app.tandem.sample.SampleData
@@ -257,6 +257,7 @@ fun DevicesScreen(
     val pairing = devices.firstOrNull { it.deviceId == pairingTargetId }
     if (pairing != null) {
         PairingSheet(
+            extra = { app.tandem.ui.pairing.GuestPicker() },
             device = pairing,
             onRequest = { onRequestPairing(pairing.deviceId) },
             onAccept = { onAcceptPairing(pairing.deviceId) },

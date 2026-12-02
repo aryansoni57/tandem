@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.tandem.R
+import app.tandem.state.CommandResult
 import app.tandem.state.KeyMods
 import app.tandem.state.NowPlaying
 import app.tandem.state.PointerButton
@@ -21,10 +22,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 enum class RemoteMode { Trackpad, Keyboard }
@@ -89,6 +92,11 @@ class RemoteViewModel
 
         fun onTypedChange(text: String) {
             typed.value = text
+        }
+
+        /** Text from the microphone goes out in short pieces, so no single packet is large. */
+        fun dictated(text: String) {
+            TextChunks.split(text).forEach { remote.sendText(it, KeyMods.None) }
         }
 
         fun sendTyped() {
@@ -241,6 +249,8 @@ data class CommandsUiState(
     val commands: List<RunCommand> = emptyList(),
     val confirm: CommandConfirmState = CommandConfirmState(),
     val canAdd: Boolean = false,
+    val results: List<CommandResult> = emptyList(),
+    val pinned: Set<String> = emptySet(),
 )
 
 /** Run commands list with the confirm step for risky commands. */
@@ -257,13 +267,37 @@ class RunCommandsViewModel
         val messageFlow: Flow<String> = messages.receiveAsFlow()
 
         val state: StateFlow<CommandsUiState> =
-            combine(remote.commands, confirm, remote.canAddCommands) { list, c, canAdd ->
-                CommandsUiState(list, c, canAdd)
+            combine(
+                combine(remote.commands, confirm, remote.canAddCommands) { list, c, canAdd -> Triple(list, c, canAdd) },
+                remote.commandResults,
+                remote.pinnedCommands,
+            ) { (list, c, canAdd), results, pinned ->
+                CommandsUiState(list, c, canAdd, results, pinned)
             }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CommandsUiState())
 
         init {
             remote.refreshCommands()
+            // Pinned commands are status checks: run them once the list is known. A destructive one never runs here.
+            viewModelScope.launch {
+                val commands = remote.commands.first { it.isNotEmpty() }
+                val pinned = remote.pinnedCommands.value
+                // One at a time: the laptop names a run by a counter, so output is matched to the last request.
+                for (command in commands.filter { it.id in pinned && !it.destructive }) {
+                    val known = remote.commandResults.value.map { it.runId }.toSet()
+                    remote.runCommand(command.id)
+                    withTimeoutOrNull(PINNED_WAIT_MS) {
+                        remote.commandResults.first { runs -> runs.any { it.runId !in known } }
+                    }
+                }
+            }
+        }
+
+        /** A destructive command cannot be pinned, because pinned commands run without a confirm step. */
+        fun togglePinned(command: RunCommand) {
+            val pinned = command.id in remote.pinnedCommands.value
+            if (!pinned && command.destructive) return
+            remote.setCommandPinned(command.id, !pinned)
         }
 
         fun setup() = remote.setupCommands()
@@ -282,3 +316,6 @@ class RunCommandsViewModel
             }
         }
     }
+
+/** How long a pinned command may take to start producing output before the next one runs. */
+private const val PINNED_WAIT_MS = 3_000L

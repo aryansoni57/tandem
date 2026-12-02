@@ -27,6 +27,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -36,7 +39,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import app.tandem.ui.automation.RulesEntry
 import app.tandem.ui.clipboard.ClipboardEntry
+import app.tandem.ui.deck.DeckEntry
 import app.tandem.ui.devices.DeviceDetailEntry
 import app.tandem.ui.devices.DevicesEntry
 import app.tandem.ui.home.HomeEntry
@@ -44,6 +49,7 @@ import app.tandem.ui.remote.MediaEntry
 import app.tandem.ui.remote.PresenterEntry
 import app.tandem.ui.remote.RemoteEntry
 import app.tandem.ui.remote.RunCommandsEntry
+import app.tandem.ui.security.ActivityEntry
 import app.tandem.ui.security.SecurityEntry
 import app.tandem.ui.share.ShareEntry
 import app.tandem.ui.sync.SyncEntry
@@ -101,55 +107,70 @@ fun TandemShell(
                     }
                 }
             }
-        NavHost(
-            navController = nav,
-            startDestination = startRouteFor(startKey),
-            modifier = Modifier.weight(1f).fillMaxSize(),
-        ) {
-            composable<HomeRoute> {
-                HomeEntry(
-                    onSend = { nav.navigateTab(ShareRoute) },
-                    onClipboard = { nav.navigate(ClipboardRoute) },
-                    onTrackpad = { nav.navigateTab(RemoteRoute) },
-                    onMedia = { nav.navigate(MediaRoute) },
-                    onConnection = { nav.navigate(SecurityRoute) },
-                    onDevices = { nav.navigate(DevicesRoute) },
-                    onMessage = onMessage,
-                )
+            NavHost(
+                navController = nav,
+                startDestination = startRouteFor(startKey),
+                modifier = Modifier.weight(1f).fillMaxSize(),
+                // The default is a 700 ms crossfade, which made every tab switch feel slow.
+                enterTransition = { fadeIn(tween(TAB_FADE_IN_MS)) },
+                exitTransition = { fadeOut(tween(TAB_FADE_OUT_MS)) },
+                popEnterTransition = { fadeIn(tween(TAB_FADE_IN_MS)) },
+                popExitTransition = { fadeOut(tween(TAB_FADE_OUT_MS)) },
+            ) {
+                composable<HomeRoute> {
+                    HomeEntry(
+                        onSend = { nav.navigateTab(ShareRoute) },
+                        onClipboard = { nav.navigate(ClipboardRoute) },
+                        onTrackpad = { nav.navigateTab(RemoteRoute) },
+                        onMedia = { nav.navigate(MediaRoute) },
+                        onConnection = { nav.navigate(SecurityRoute) },
+                        onDevices = { nav.navigate(DevicesRoute) },
+                        onMessage = onMessage,
+                    )
+                }
+                composable<ShareRoute> { ShareEntry(onMessage = onMessage) }
+                composable<SyncRoute> { SyncEntry() }
+                composable<RemoteRoute> {
+                    RemoteEntry(
+                        onPresenter = { nav.navigate(PresenterRoute) },
+                        onCommands = { nav.navigate(CommandsRoute) },
+                        onDeck = { nav.navigate(DeckRoute) },
+                    )
+                }
+                composable<ClipboardRoute> {
+                    ClipboardEntry(onBack = { nav.popBackStack() }, onMessage = onMessage)
+                }
+                composable<MediaRoute> { MediaEntry(onBack = { nav.popBackStack() }) }
+                composable<PresenterRoute> { PresenterEntry(onBack = { nav.popBackStack() }) }
+                composable<DeckRoute> { DeckEntry(onBack = { nav.popBackStack() }, onMessage = onMessage) }
+                composable<CommandsRoute> {
+                    RunCommandsEntry(onBack = { nav.popBackStack() }, onMessage = onMessage)
+                }
+                composable<SecurityRoute> {
+                    SecurityEntry(
+                        onBack = { nav.popBackStack() },
+                        onActivity = { nav.navigate(ActivityRoute) },
+                        onRules = { nav.navigate(RulesRoute) },
+                    )
+                }
+                composable<RulesRoute> { RulesEntry(onBack = { nav.popBackStack() }) }
+                composable<ActivityRoute> { ActivityEntry(onBack = { nav.popBackStack() }) }
+                composable<DevicesRoute> {
+                    DevicesEntry(
+                        onBack = { nav.popBackStack() },
+                        onOpenDevice = { id -> nav.navigate(DeviceDetailRoute(id)) },
+                        onMessage = onMessage,
+                    )
+                }
+                composable<DeviceDetailRoute> { entry ->
+                    val route = entry.toRoute<DeviceDetailRoute>()
+                    DeviceDetailEntry(
+                        deviceId = route.deviceId,
+                        onBack = { nav.popBackStack() },
+                        onMessage = onMessage,
+                    )
+                }
             }
-            composable<ShareRoute> { ShareEntry(onMessage = onMessage) }
-            composable<SyncRoute> { SyncEntry() }
-            composable<RemoteRoute> {
-                RemoteEntry(
-                    onPresenter = { nav.navigate(PresenterRoute) },
-                    onCommands = { nav.navigate(CommandsRoute) },
-                )
-            }
-            composable<ClipboardRoute> {
-                ClipboardEntry(onBack = { nav.popBackStack() }, onMessage = onMessage)
-            }
-            composable<MediaRoute> { MediaEntry(onBack = { nav.popBackStack() }) }
-            composable<PresenterRoute> { PresenterEntry(onBack = { nav.popBackStack() }) }
-            composable<CommandsRoute> {
-                RunCommandsEntry(onBack = { nav.popBackStack() }, onMessage = onMessage)
-            }
-            composable<SecurityRoute> { SecurityEntry(onBack = { nav.popBackStack() }) }
-            composable<DevicesRoute> {
-                DevicesEntry(
-                    onBack = { nav.popBackStack() },
-                    onOpenDevice = { id -> nav.navigate(DeviceDetailRoute(id)) },
-                    onMessage = onMessage,
-                )
-            }
-            composable<DeviceDetailRoute> { entry ->
-                val route = entry.toRoute<DeviceDetailRoute>()
-                DeviceDetailEntry(
-                    deviceId = route.deviceId,
-                    onBack = { nav.popBackStack() },
-                    onMessage = onMessage,
-                )
-            }
-        }
         }
     }
 }
@@ -176,3 +197,6 @@ private fun NavHostController.navigateTab(route: Any) {
         restoreState = true
     }
 }
+
+private const val TAB_FADE_IN_MS = 150
+private const val TAB_FADE_OUT_MS = 90

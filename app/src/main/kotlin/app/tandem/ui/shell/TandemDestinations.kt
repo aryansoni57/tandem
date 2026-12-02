@@ -31,9 +31,15 @@ import kotlin.reflect.KClass
 
 @Serializable data object CommandsRoute
 
+@Serializable data object DeckRoute
+
 @Serializable data object DevicesRoute
 
 @Serializable data object SecurityRoute
+
+@Serializable data object ActivityRoute
+
+@Serializable data object RulesRoute
 
 @Serializable data class DeviceDetailRoute(val deviceId: String)
 
@@ -60,7 +66,10 @@ fun startRouteFor(key: String?): Any =
         "media" -> MediaRoute
         "presenter" -> PresenterRoute
         "commands" -> CommandsRoute
+        "deck" -> DeckRoute
         "devices" -> DevicesRoute
         "security" -> SecurityRoute
+        "activity" -> ActivityRoute
+        "rules" -> RulesRoute
         else -> HomeRoute
     }

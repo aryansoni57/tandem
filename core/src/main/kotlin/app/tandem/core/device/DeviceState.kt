@@ -29,6 +29,10 @@ data class DeviceState(
     val cipherSuite: String? = null,
     val certSha256: String? = null,
     val pairing: PairingUi = PairingUi.Idle,
+    /** When this pairing ends on its own, in epoch millis. Null for a normal pairing. */
+    val expiresAt: Long? = null,
+    /** Plugin ids this device may use. Null means all. */
+    val allowedPlugins: Set<String>? = null,
 )
 
 /** Raised when a peer asks us to pair. The app shows the notification. */

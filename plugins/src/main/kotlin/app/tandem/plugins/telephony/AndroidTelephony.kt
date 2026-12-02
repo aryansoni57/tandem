@@ -119,6 +119,8 @@ class StoreCallSettings
 class PhoneStateReceiver : BroadcastReceiver() {
     @Inject lateinit var events: CallEvents
 
+    @Inject lateinit var triggers: app.tandem.plugins.automation.TriggerBus
+
     override fun onReceive(
         context: Context,
         intent: Intent,
@@ -131,8 +133,10 @@ class PhoneStateReceiver : BroadcastReceiver() {
                 TelephonyManager.EXTRA_STATE_IDLE -> CallState.Idle
                 else -> return
             }
+
         @Suppress("DEPRECATION")
         val number = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER)
+        if (state == CallState.Ringing) triggers.emit(app.tandem.plugins.automation.TriggerEvent.CallRinging)
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             try {

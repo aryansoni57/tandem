@@ -92,7 +92,11 @@ class AndroidSmsStore
             if (context.checkSelfPermission(Manifest.permission.READ_SMS) != PackageManager.PERMISSION_GRANTED) return
             runCatching {
                 context.contentResolver.query(
-                    Telephony.Sms.CONTENT_URI, columns, selection, args, "${Telephony.Sms.DATE} DESC",
+                    Telephony.Sms.CONTENT_URI,
+                    columns,
+                    selection,
+                    args,
+                    "${Telephony.Sms.DATE} DESC",
                 )?.use { cursor ->
                     var rows = 0
                     while (cursor.moveToNext() && rows++ < MAX_ROWS) {
@@ -176,6 +180,8 @@ class StoreSmsSettings
 class SmsReceiver : BroadcastReceiver() {
     @Inject lateinit var push: SmsPush
 
+    @Inject lateinit var otp: app.tandem.plugins.otp.OtpRelay
+
     override fun onReceive(
         context: Context,
         intent: Intent,
@@ -191,6 +197,7 @@ class SmsReceiver : BroadcastReceiver() {
                     if (sender.isEmpty()) continue
                     val text = pieces.joinToString("") { it.messageBody.orEmpty() }
                     push.onReceived(sender, text, pieces.first().timestampMillis, sub)
+                    runCatching { otp.onSms(text) }
                 }
             } finally {
                 pending.finish()
